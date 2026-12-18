@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinus-Surf – KA-Training</title>
+<meta name="claude:search" content="Interaktives Lernspiel und Lernplan zu Sinus und Kosinus für eine Mathe-Klassenarbeit. Schülerinnen surfen durch zehn Level vom Einheitskreis über Bogenmaß, Streckung und Verschiebung bis zur allgemeinen Sinusfunktion und Modellierung, mit Erklärungen, Merkhilfen, Videos, Aufgaben mit gestuften Tipps und XP. Gestaltet als Ozean-Welle mit Surfer, ähnlich einer Lern-App mit Levelkarte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2faf9,#06182a);--ink:light-dark(#0c2433,#e4f2f5);--mut:light-dark(#47616e,#9dbbc6);--card:light-dark(#ffffff,#0d2a3d);--line:light-dark(#cfe4e7,#1d4258);--deep:light-dark(#0a4a68,#041120);--sea:#1b7fa6;--coral:#ff6a48;--sun:#ffc63d;--blue:#2f7df6;--ok:#1f9d6b;--bad:#e0453a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(26px,4.5vw,36px)}h3{font-size:21px}
+a{color:var(--sea)}button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-weight:800}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#eaf8fb;padding:28px 0 0;position:relative}
+.hero h1{font-size:clamp(38px,7vw,58px);color:#fff}
+.hero p{max-width:620px;margin:0 0 14px;color:#c9e7ef}
+.hud{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0 4px}
+.xpbar{flex:1 1 220px;height:16px;border-radius:99px;background:#ffffff26;overflow:hidden}
+.xpbar i{display:block;height:100%;width:0;background:var(--sun);border-radius:99px;transition:width .6s}
+.xpt{font-weight:800;color:var(--sun)}
+#heroSvg{display:block;width:100%;height:auto;margin-top:6px}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <h1>Sinus-Surf</h1>
+    <p>Dein Training für die KA Nr. 2: Sinus &amp; Kosinus. Reite die Welle durch 10 Level – jedes mit Erklärung, Merkhilfe, Videos und Aufgaben. Hängst du fest, hilft dir der Tipp-Button.</p>
+    <div class="hud">
+      <div class="xpbar" aria-label="Fortschritt"><i id="xpFill"></i></div>
+      <span class="xpt" id="xpTxt">0 XP</span>
+      <button class="btn" id="go">Weitersurfen</button>
+      <a class="btn alt" data-ab="graph" style="color:#fff;border-color:#ffffff66;text-decoration:none;display:inline-flex;align-items:center">Zum Arbeitsblatt</a>
+    </div>
+  </div>
+  <svg id="heroSvg" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+    <circle cx="880" cy="46" r="30" fill="#ffc63d"/>
+    <path id="wBack" fill="#13668a"/>
+    <path id="wFront" fill="var(--bg)"/>
+    <g id="surf">
+      <ellipse cx="0" cy="0" rx="30" ry="6" fill="#ff6a48"/>
+      <line x1="-4" y1="-6" x2="-10" y2="-30" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="6" y1="-6" x2="-2" y2="-30" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <line x1="-6" y1="-30" x2="-2" y2="-54" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <line x1="-3" y1="-48" x2="-24" y2="-40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <line x1="-3" y1="-48" x2="18" y2="-56" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-1" cy="-64" r="8" fill="#fff"/>
+    </g>
+  </svg>
+</header>
+
+<style>
+.plan{padding:30px 0 10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:14px}
+.step{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.step b.n{display:inline-block;background:var(--sea);color:#fff;border-radius:99px;padding:2px 12px;font-size:14px;margin-bottom:8px}
+.step p{margin:6px 0;font-size:15px}
+.chip{border:0;border-radius:99px;padding:6px 12px;margin:3px 4px 3px 0;background:light-dark(#e2f2f4,#123a50);color:var(--ink);font-weight:700;font-size:14px;min-height:36px}
+.hw{color:var(--mut);font-size:14px}
+</style>
+<section class="plan wrap" id="plan">
+  <h2>Der Lernplan: 5 Einheiten bis zur KA</h2>
+  <p>Je ca. 60 Minuten. Die bereits abgehakten Themen der Checkliste laufen als schnelles Aufwärmen, der Schwerpunkt liegt auf Streckung, Verschiebung, Zeichnen und der allgemeinen Form.</p>
+  <div class="steps" id="steps"></div>
+</section>
+
+<style>
+.mapS{padding:24px 0 10px}
+.map{position:relative;padding:10px 0 20px}
+.nodeRow{display:flex;height:96px;align-items:center}
+.node{position:relative;width:74px;height:74px;border-radius:50%;border:4px solid var(--line);background:var(--card);color:var(--ink);font:700 26px Fredoka,sans-serif;flex:none;box-shadow:0 6px 0 var(--line)}
+.node.st{border-color:var(--coral)}
+.node.dn{background:var(--sun);border-color:#e0a514;color:#3b2a00;box-shadow:0 6px 0 #c48e0b}
+.node.boss{width:90px;height:90px;background:var(--coral);color:#fff;border-color:#c84a2f;box-shadow:0 6px 0 #a53a24}
+.node.bonus{border-style:dashed}
+.nl{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font:600 16px Nunito,sans-serif;text-align:left}
+.nl small{display:block;color:var(--mut);font-size:13px}
+.stars{color:#e0a514;letter-spacing:2px}
+</style>
+<section class="mapS wrap" id="karte">
+  <h2>Level-Karte</h2>
+  <p>Tippe ein Level an. Volle Sterne bekommst du, wenn du alle Aufgaben löst – mit weniger Tipps gibt’s mehr XP.</p>
+  <div class="map" id="map"></div>
+</section>
+
+<style>
+.qs{padding:26px 0}
+.qs ul{list-style:none;padding:0;margin:12px 0}
+.qs li{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.qs li span{flex:1}
+.qs li small{display:block;color:var(--mut)}
+.x{border:0;background:none;color:var(--mut);min-width:44px;min-height:44px;font-size:20px}
+.more{background:var(--deep);color:#e4f4f7;padding:30px 0 40px;margin-top:20px}
+.more h2{color:#fff}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.mg div{border-top:3px solid var(--sun);padding-top:10px}
+.mg b{font-family:Fredoka,sans-serif;font-size:19px;display:block;margin-bottom:4px;color:#fff}
+.mg p{margin:0;font-size:15px;color:#c9e7ef}
+.mw{display:block;text-decoration:none;background:#ffffff14;border-radius:0 0 14px 14px;padding:10px 12px 14px;min-height:44px}.mw:hover{background:#ffffff26}.mw b{color:var(--sun)!important}
+.foot{font-size:13px;color:#9dc3cf;margin-top:24px}
+.foot button{background:none;border:1px solid #9dc3cf;color:#cfe9f0;border-radius:99px;padding:8px 14px;min-height:40px}
+</style>
+<section class="qs wrap" id="fragen">
+  <h2>Meine Fragen für die Nachhilfe</h2>
+  <p>Fragen, die du in den Leveln notierst, landen hier. Bring sie zur nächsten Stunde mit.</p>
+  <ul id="qList"></ul>
+  <button class="btn alt" id="copyQ">Alle Fragen kopieren</button> <span id="copyMsg" class="hw"></span>
+</section>
+
+<section class="more">
+  <div class="wrap">
+    <h2>Noch mehr Wege zum Üben</h2>
+    <p style="color:#c9e7ef;margin-top:0">Vier davon gibt es als interaktives Arbeitsblatt – einfach antippen.</p>
+    <div class="mg">
+      <a class="mw" data-ab="graph"><b>Graph-Detektiv →</b><p>Graphen knacken und mit Schiebereglern nachbauen. Passt zum Graph-Explorer in Level 8.</p></a>
+      <a class="mw" data-ab="karten"><b>Karteikarten →</b><p>30 Karten zum Umdrehen. „Wusste ich“ oder „Nochmal“ – täglich 5 Minuten.</p></a>
+      <a class="mw" data-ab="ka"><b>Probe-KA unter Zeit →</b><p>45 Minuten, 52 Punkte, ohne Tipps – wie in der echten KA, mit Auswertung.</p></a>
+      <a class="mw" data-ab="alltag"><b>Sinus im Alltag →</b><p>Tageslänge, Riesenrad und Blutdruck: Modell an echte Punkte anpassen.</p></a>
+      <div><b>Tipp: Erklär es mir!</b><p>Erkläre deiner Familie in 2 Minuten, was a, b, c und d machen. Was du erklären kannst, sitzt.</p></div>
+      <div><b>Tipp: Fehlerheft</b><p>Jeder Fehler kommt mit Grund in ein Heft („Klammer-Lüge vergessen“). Vor der KA nur das Fehlerheft lesen.</p></div>
+    </div>
+    <p class="foot">Alle Aufgaben sind eigene Übungsaufgaben passend zur Checkliste. Dein Fortschritt wird nur in diesem Browser gespeichert. <button id="reset">Fortschritt zurücksetzen</button></p>
+  </div>
+</section>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
+.sheet.open{display:block}
+.shTop{position:sticky;top:0;z-index:2;background:var(--deep);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.shTop h3{flex:1;margin:0;color:#fff}
+.shTop .x{color:#fff;font-size:26px}
+.inner{max-width:820px;margin:0 auto;padding:18px 18px 60px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:16px 0}
+.box h4{font:600 19px Fredoka,sans-serif;margin:0 0 8px}
+.merk{background:light-dark(#fff6dc,#2b2408);border-color:#f0c64a}
+.merk ul{margin:0;padding-left:20px}.merk li{margin:6px 0}
+.vids a{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:44px}
+.vids a:first-of-type{border-top:0}
+.vids em{font-style:normal;font-size:12px;font-weight:800;background:var(--coral);color:#fff;border-radius:6px;padding:2px 7px;flex:none}
+.vids em.g{background:var(--sea)}.vids em.s{background:#6b5cd6}
+.task{border-top:2px dashed var(--line);padding:14px 0}
+.task:first-of-type{border-top:0}
+.q{font-weight:700;margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opt.no{border-color:var(--bad);color:var(--bad)}
+.num{display:flex;gap:8px;flex-wrap:wrap}
+.num input{font-size:16px;min-height:44px;width:140px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.num button{min-height:44px;padding:8px 16px;border-radius:12px;border:0;background:var(--sea);color:#fff;font-weight:800}
+.fb{min-height:1.4em;font-weight:800;margin-top:6px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.hb{margin-top:6px;background:none;border:2px solid var(--coral);color:var(--coral);border-radius:99px;padding:6px 14px;min-height:40px;font-weight:800;font-size:14px}
+.hint{background:light-dark(#fff0eb,#3a1a12);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15px}
+.hint.sol{background:light-dark(#e6f7ef,#0f3326)}
+.graph{margin:6px 0 10px}
+.gr{stroke:var(--line);stroke-width:1}.ax{stroke:var(--mut);stroke-width:1.6}
+.tl{fill:var(--mut);font:12px Nunito,sans-serif}.fl{font:700 13px Nunito,sans-serif}
+.tbl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0;font-size:14px;text-align:center}
+.tbl div{background:var(--bg);border-radius:10px;padding:8px 4px}
+.tbl b{display:block}
+.uc{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:560px){.uc{grid-template-columns:1fr}.uc svg{max-width:260px;margin:0 auto}}
+input[type=range]{width:100%;min-height:36px;accent-color:var(--coral)}
+.cb{color:var(--blue)}.sb{color:var(--coral)}
+.ex label{display:block;font-weight:700;font-size:15px}
+.exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:4px 16px}
+.formula{font:700 20px Fredoka,sans-serif;margin:8px 0;color:var(--sea)}
+.ex select{font-size:16px;min-height:44px;border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+textarea{width:100%;font:16px Nunito,sans-serif;min-height:80px;border-radius:12px;border:2px solid var(--line);padding:10px;background:var(--bg);color:var(--ink)}
+.navL{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="shTop"><h3 id="shT">Level</h3><button class="x" id="close" aria-label="Schließen">✕</button></div>
+  <div class="inner" id="shB"></div>
+</div>
+
+<script>
+{
+const P=Math.PI;
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const V={
+ sfEK:{t:'Einheitskreis – Video & Lerntext',u:'https://studyflix.de/mathematik/einheitskreis-2061/video',s:'studyflix'},
+ funk:{t:'Trigonometrie anschaulich erklärt (musstewissen Mathe, 7 Min.)',u:'https://www.zdf.de/video/explainer/funk-collection-funk-1066-590/funk-trigonometrie-anschaulich-erklaert-i-musstewissen-mathe-100',s:'funk'},
+ sfSin:{t:'Sinusfunktion: Eigenschaften und Parameter a, b, c, d',u:'https://studyflix.de/mathematik/sinusfunktion-1986',s:'studyflix'},
+ sfBog:{t:'Gradmaß und Bogenmaß berechnen',u:'https://studyflix.de/mathematik/gradmass-und-bogenmass-berechnen-2644',s:'studyflix'},
+ sfSinus:{t:'Sinus am Dreieck und am Einheitskreis',u:'https://studyflix.de/mathematik/sinus-2050',s:'studyflix'},
+ ggPar:{t:'Schieberegler: Einfluss von a, b, c, d',u:'https://geogebra.org/m/jCvrR3BN',s:'GeoGebra'},
+ ggBook:{t:'GeoGebra-Buch: Einheitskreis bis Verschieben & Strecken',u:'https://www.geogebra.org/m/r6Dvd7RX',s:'GeoGebra'}
+};
+const Y=(t,q)=>({t,u:yt(q),s:'YouTube'});
+
+const L=[
+{id:1,t:'Einheitskreis',sub:'Aufwärmen',extra:'circle',
+ex:`<p>Der <b>Einheitskreis</b> ist ein Kreis mit Radius 1 um den Ursprung. Du startest beim Punkt (1|0) und drehst dich gegen den Uhrzeigersinn um den Winkel α. Dort landest du auf einem Punkt P – und dessen Koordinaten sind genau:</p><p class="formula">P( cos α | sin α )</p><p><b class="cb">Kosinus = x-Wert</b> (wie weit rechts/links) und <b class="sb">Sinus = y-Wert</b> (wie hoch/tief). Weil der Radius 1 ist, liegen beide Werte immer zwischen −1 und 1. Zieh am Regler und schau zu!</p>`,
+merk:['Alphabet-Trick: c kommt vor s, x kommt vor y → P(cos | sin) = P(x | y).','Sinus = „Steigen“: Der Sinus sagt, wie hoch du auf dem Kreis bist.','Wurzel-Trick für 0°, 30°, 45°, 60°, 90°: sin = √0/2, √1/2, √2/2, √3/2, √4/2. Beim Kosinus dieselbe Reihe rückwärts.'],
+v:[V.funk,V.sfEK,Y('Daniel Jung Einheitskreis Sinus Kosinus','Daniel Jung Einheitskreis Sinus Kosinus')],
+k:[
+{q:'Welche Koordinaten hat der Punkt auf dem Einheitskreis bei α = 90°?',o:['(1 | 0)','(0 | 1)','(−1 | 0)','(0 | −1)'],a:1,h:['Starte bei (1|0) und drehe eine Vierteldrehung gegen den Uhrzeigersinn.','Bei 90° bist du ganz oben auf dem Kreis.'],s:'Ganz oben: x = 0, y = 1 → (0 | 1). Also cos 90° = 0 und sin 90° = 1.'},
+{q:'sin(30°) = ?',o:['0','1/2','√2/2','√3/2'],a:1,h:['Wurzel-Trick: 30° ist der zweite Wert der Reihe 0°, 30°, 45°, 60°, 90°.','Zweiter Wert: √1/2.'],s:'sin 30° = √1/2 = 1/2 = 0,5.'},
+{q:'cos(180°) = ?',n:-1,h:['Wo liegt der Punkt nach einer halben Drehung?','Ganz links auf dem Kreis – Kosinus ist der x-Wert.'],s:'Bei 180° ist P(−1 | 0), also cos 180° = −1.'},
+{q:'cos(60°) = ?',o:['1/2','√3/2','√2/2','1'],a:0,h:['Beim Kosinus läuft die Wurzelreihe rückwärts: 0° → √4/2, 30° → √3/2, 45° → √2/2, 60° → ?','60° gehört zu √1/2.'],s:'cos 60° = √1/2 = 1/2.'}
+]},
+{id:2,t:'Vorzeichen',sub:'Aufwärmen',
+ex:`<p>Die Achsen teilen den Kreis in vier <b>Quadranten</b>. Weil cos der x-Wert und sin der y-Wert ist, siehst du das Vorzeichen sofort: rechts ist x positiv, oben ist y positiv.</p><div class="tbl"><div><b>I</b>0°–90°<br>sin + · cos +</div><div><b>II</b>90°–180°<br>sin + · cos −</div><div><b>III</b>180°–270°<br>sin − · cos −</div><div><b>IV</b>270°–360°<br>sin − · cos +</div></div>`,
+merk:['Oben ist der Sinus froh (+), rechts ist der Kosinus froh (+).','Spruch „Alle Schüler trinken Cola“: I. Quadrant alle positiv, II. nur Sinus, III. nur Tangens, IV. nur Cosinus.'],
+v:[V.sfEK,Y('Vorzeichen Sinus Kosinus Quadranten','Vorzeichen Sinus Kosinus Quadranten Einheitskreis')],
+k:[
+{q:'In welchem Quadranten ist sin positiv, aber cos negativ?',o:['I','II','III','IV'],a:1,h:['Sinus positiv heißt: oben.','Kosinus negativ heißt: links. Oben links ist …'],s:'Oben links = II. Quadrant (90° bis 180°).'},
+{q:'Welches Vorzeichen hat cos(250°)?',o:['positiv','negativ','genau 0'],a:1,h:['250° liegt zwischen 180° und 270°.','Das ist unten links – dort ist x negativ.'],s:'III. Quadrant, x < 0 → cos(250°) ist negativ (≈ −0,34).'},
+{q:'Welches Vorzeichen hat sin(300°)?',o:['positiv','negativ','genau 0'],a:1,h:['300° liegt zwischen 270° und 360°.','Unten rechts – dort ist y negativ.'],s:'IV. Quadrant → sin(300°) < 0 (≈ −0,87).'},
+{q:'Für welchen Winkel sind sin und cos beide negativ?',o:['45°','135°','225°','315°'],a:2,h:['Beide negativ heißt: links UND unten.','Unten links ist der III. Quadrant: 180° bis 270°.'],s:'225° liegt im III. Quadranten → x und y negativ.'}
+]},
+{id:3,t:'Symmetrie',sub:'Aufwärmen',extra:'symm',
+ex:`<p><b class="sb">Sinusfunktion:</b> punktsymmetrisch zum Ursprung, es gilt <b>sin(−x) = −sin(x)</b>. Drehst du den Graphen um 180° um (0|0), sieht er gleich aus.</p><p><b class="cb">Kosinusfunktion:</b> achsensymmetrisch zur y-Achse, es gilt <b>cos(−x) = cos(x)</b>. Die y-Achse ist ein Spiegel.</p><p>Außerdem praktisch: <b>sin(180° − α) = sin(α)</b> und <b>cos(360° − α) = cos(α)</b>. Deshalb gibt es zwischen 0° und 360° fast immer zwei Winkel mit gleichem Wert.</p>`,
+merk:['Kosinus startet oben auf der y-Achse (bei 1) und steht dort wie vor einem Spiegel → achsensymmetrisch.','Sinus startet im Ursprung und dreht sich um ihn → punktsymmetrisch.','Beim Sinus „springt das Minus raus“: sin(−x) = −sin(x). Beim Kosinus „verschwindet“ es: cos(−x) = cos(x).'],
+v:[V.sfSin,Y('Symmetrie Sinusfunktion Kosinusfunktion','Symmetrie Sinusfunktion Kosinusfunktion Mathe')],
+k:[
+{q:'sin(−30°) = ?',n:-0.5,h:['Nutze sin(−x) = −sin(x).','sin(30°) = 0,5.'],s:'sin(−30°) = −sin(30°) = −0,5.'},
+{q:'Welche Funktion ist achsensymmetrisch zur y-Achse?',o:['sin(x)','cos(x)','beide','keine'],a:1,h:['Welcher Graph sieht links und rechts der y-Achse spiegelgleich aus?','Der Graph, der bei (0|1) startet.'],s:'cos(x): cos(−x) = cos(x) → achsensymmetrisch.'},
+{q:'Du weißt: sin(30°) = 0,5. Wie groß ist sin(150°)?',n:0.5,h:['150° = 180° − 30°.','Es gilt sin(180° − α) = sin(α).'],s:'sin(150°) = sin(180° − 30°) = sin(30°) = 0,5.'},
+{q:'cos(−60°) = ?',o:['−1/2','1/2','−√3/2','√3/2'],a:1,h:['Beim Kosinus „verschwindet“ das Minus.','cos(−60°) = cos(60°).'],s:'cos(−60°) = cos(60°) = 1/2.'}
+]},
+{id:4,t:'Bogenmaß',sub:'Einheit 2',
+ex:`<p>Statt in Grad kann man einen Winkel auch als <b>Länge des Bogens</b> auf dem Einheitskreis angeben. Der ganze Umfang ist 2π·1 = 2π. Also:</p><p class="formula">360° = 2π &nbsp;·&nbsp; 180° = π</p><p><b>Grad → Bogenmaß:</b> x = α : 180° · π<br><b>Bogenmaß → Grad:</b> α = x : π · 180°</p><div class="tbl"><div><b>30°</b>π/6</div><div><b>45°</b>π/4</div><div><b>60°</b>π/3</div><div><b>90°</b>π/2</div><div><b>180°</b>π</div><div><b>270°</b>3π/2</div><div><b>360°</b>2π</div><div><b>1 rad</b>≈ 57,3°</div></div>`,
+merk:['π ist eine halbe Pizza = 180°.','Bogenmaß → Grad: Einfach π durch 180° ersetzen. 3π/4 → 3·180°/4 = 135°.','Taschenrechner-Falle: DEG für Grad, RAD für Bogenmaß!'],
+v:[V.sfBog,Y('Daniel Jung Bogenmaß Gradmaß','Daniel Jung Bogenmaß Gradmaß umrechnen')],
+k:[
+{q:'60° im Bogenmaß:',o:['π/6','π/4','π/3','π/2'],a:2,h:['Rechne 60° : 180°.','60/180 = 1/3.'],s:'x = 60°/180° · π = π/3 ≈ 1,047.'},
+{q:'3π/4 in Grad (nur die Zahl):',n:135,h:['Ersetze π durch 180°.','3 · 180° : 4 = ?'],s:'3 · 180° / 4 = 540° / 4 = 135°.'},
+{q:'1 rad entspricht ungefähr wie viel Grad? (1 Nachkommastelle)',n:57.3,tol:.06,h:['α = x : π · 180°.','180 : 3,14159 = ?'],s:'180°/π ≈ 57,3°.'},
+{q:'Welcher Winkel ist 3π/2?',o:['90°','180°','270°','300°'],a:2,h:['π = 180°, also π/2 = 90°.','3 · 90° = ?'],s:'3π/2 = 3 · 90° = 270°.'}
+]},
+{id:5,t:'Werte berechnen',sub:'Einheit 2',
+ex:`<p><b>Winkel gegeben → Wert:</b> Taschenrechner, z. B. sin(40°) ≈ 0,643 (im DEG-Modus!).</p><p><b>Wert gegeben → Winkel:</b> mit sin⁻¹ bzw. cos⁻¹ (meist SHIFT + sin). Achtung: Der Taschenrechner zeigt nur <b>eine</b> Lösung. Die zweite holst du dir über die Symmetrie:</p><ul><li>sin(α) = k: α₁ = sin⁻¹(k), <b>α₂ = 180° − α₁</b></li><li>cos(α) = k: α₁ = cos⁻¹(k), <b>α₂ = 360° − α₁</b></li></ul><p>Kommt ein negativer Winkel raus, addiere 360°.</p>`,
+merk:['Sinus: „180 minus“. Kosinus: „360 minus“.','Skizze hilft: Eine waagerechte Linie (gleicher y-Wert) schneidet den Kreis zweimal → 2 Sinus-Lösungen. Eine senkrechte Linie (gleicher x-Wert) → 2 Kosinus-Lösungen.','Kein Gradzeichen in der Aufgabe? Dann ist es Bogenmaß → RAD.'],
+v:[V.sfSinus,Y('Sinus Gleichung zwei Lösungen Einheitskreis','sin x = 0,5 zwei Lösungen Einheitskreis')],
+k:[
+{q:'sin(40°) ≈ ? (3 Nachkommastellen)',n:.643,tol:.002,h:['Taschenrechner auf DEG stellen.','Tippe sin(40) ein.'],s:'sin(40°) ≈ 0,643.'},
+{q:'Löse sin(α) = 0,5 für 0° ≤ α ≤ 360°.',o:['nur 30°','30° und 150°','30° und 330°','60° und 120°'],a:1,h:['sin⁻¹(0,5) = 30°.','Zweite Lösung beim Sinus: 180° − α₁.'],s:'α₁ = 30°, α₂ = 180° − 30° = 150°.'},
+{q:'Löse cos(α) = −0,5 für 0° ≤ α ≤ 360°.',o:['60° und 300°','120° und 240°','120° und 150°','150° und 210°'],a:1,h:['cos⁻¹(−0,5) = 120°.','Zweite Lösung beim Kosinus: 360° − α₁.'],s:'α₁ = 120°, α₂ = 360° − 120° = 240°. Beide liegen links (x negativ) ✔'},
+{q:'cos(2) ≈ ? (Bogenmaß, 2 Nachkommastellen)',n:-.42,tol:.006,h:['Hier steht kein Gradzeichen → RAD-Modus.','2 rad ≈ 114,6° – das ist im II. Quadranten, also wird es negativ.'],s:'cos(2) ≈ −0,42. Im DEG-Modus käme fälschlich 0,999 heraus.'}
+]},
+{id:6,t:'Strecken & Stauchen',sub:'Einheit 3',extra:'ab',
+ex:`<p><b>a · sin(x)</b> – a streckt in y-Richtung. Die <b>Amplitude</b> (größter Ausschlag) ist |a|. Ist a negativ, wird zusätzlich an der x-Achse gespiegelt. |a| &gt; 1: gestreckt, 0 &lt; |a| &lt; 1: gestaucht.</p><p><b>sin(b · x)</b> – b verändert die Breite einer Welle. Die <b>Periode</b> (Länge einer Welle) ist</p><p class="formula">p = 2π : b</p><p>b &gt; 1: Welle wird schmaler (gestaucht in x-Richtung), 0 &lt; b &lt; 1: breiter (gestreckt).</p>`,
+merk:['a = „Ausschlag“: Wie hoch geht die Welle?','b = „Breite“, aber umgekehrt: großes b → schmale Welle, viele Wellen.','Rückwärts: Periode bekannt? Dann b = 2π : p.'],
+v:[V.sfSin,V.ggPar,Y('Lehrerschmidt Sinusfunktion strecken stauchen','Lehrerschmidt Sinusfunktion strecken stauchen')],
+k:[
+{q:'f(x) = 3 · sin(x). Welcher Wertebereich?',o:['[−1; 1]','[0; 3]','[−3; 3]','[−3; 1]'],a:2,h:['Die Amplitude ist |a| = 3.','Die Welle geht 3 nach oben und 3 nach unten.'],s:'W = [−3; 3].'},
+{q:'Periode von f(x) = sin(2x)?',o:['4π','2π','π','π/2'],a:2,h:['p = 2π : b.','Hier ist b = 2.'],s:'p = 2π/2 = π. Die Welle ist doppelt so schmal.'},
+{q:'Periode von f(x) = sin(0,5x)?',o:['π','2π','4π','0,5π'],a:2,h:['p = 2π : b mit b = 0,5.','Durch 0,5 teilen heißt mal 2 rechnen.'],s:'p = 2π/0,5 = 4π. Die Welle ist doppelt so breit.'},
+{q:'Was passiert bei f(x) = −2 · cos(x) im Vergleich zu cos(x)?',o:['Streckung mit Faktor 2 in y-Richtung und Spiegelung an der x-Achse','Verschiebung um 2 nach unten','Stauchung in x-Richtung mit Faktor 2','Spiegelung an der y-Achse'],a:0,h:['Die −2 steht vor dem cos – das ist der Parameter a.','|a| = 2 streckt, das Minus spiegelt …'],s:'Streckung mit Faktor 2 in y-Richtung + Spiegelung an der x-Achse (die Welle startet jetzt unten bei −2).'},
+{q:'Eine Sinuswelle hat die Periode p = 6. Wie groß ist b? (2 Nachkommastellen)',n:1.047,tol:.006,h:['b = 2π : p.','2π : 6 = π/3.'],s:'b = 2π/6 = π/3 ≈ 1,05.'}
+]},
+{id:7,t:'Verschieben',sub:'Einheit 3',extra:'cd',
+ex:`<p><b>sin(x) + d</b> – Verschiebung entlang der y-Achse. d &gt; 0 nach oben, d &lt; 0 nach unten. Die neue Mittellinie ist y = d.</p><p><b>sin(x − c)</b> – Verschiebung entlang der x-Achse um c. Achtung, die Klammer „lügt“: sin(x − 2) wandert 2 nach <b>rechts</b>, sin(x + 2) 2 nach <b>links</b>.</p><p>Wenn eine Zahl vor dem x steht: <b>erst ausklammern!</b> sin(2x − π) = sin(2(x − π/2)) → nur π/2 nach rechts.</p>`,
+merk:['d = „Deckenhöhe“ der Mittellinie. Steht außerhalb der Klammer und macht genau, was dasteht.','c steht in der Klammer und macht das Gegenteil: Minus → rechts, Plus → links.','Frag dich: „Für welches x wird die Klammer 0?“ – dort startet die neue Welle.'],
+v:[V.sfSin,V.ggPar,Y('Sinusfunktion verschieben x-Richtung y-Richtung','Sinusfunktion verschieben x Richtung y Richtung')],
+k:[
+{q:'f(x) = sin(x) + 2',o:['2 nach oben','2 nach unten','2 nach rechts','2 nach links'],a:0,h:['Die 2 steht außerhalb der Klammer.','Außerhalb heißt: y-Richtung, genau wie es dasteht.'],s:'Um 2 nach oben, Mittellinie y = 2.'},
+{q:'f(x) = sin(x − π/2)',o:['π/2 nach links','π/2 nach rechts','π/2 nach oben','gestaucht'],a:1,h:['Wann wird die Klammer 0?','x − π/2 = 0 → x = π/2.'],s:'Die Welle startet bei x = π/2 → um π/2 nach rechts. (Das ist übrigens genau −cos(x).)'},
+{q:'f(x) = cos(x + 1) − 3',o:['1 nach rechts, 3 nach unten','1 nach links, 3 nach unten','1 nach links, 3 nach oben','3 nach links, 1 nach unten'],a:1,h:['+1 in der Klammer: Gegenteil von dem, was dasteht.','−3 außerhalb: genau wie es dasteht.'],s:'1 nach links und 3 nach unten.'},
+{q:'Um wie viel ist f(x) = sin(2x − π) nach rechts verschoben?',o:['π','π/2','2π','π/4'],a:1,h:['Erst die 2 ausklammern: 2x − π = 2(x − ?)','π : 2 = π/2.'],s:'sin(2x − π) = sin(2(x − π/2)) → um π/2 nach rechts, nicht um π!'}
+]},
+{id:8,t:'Graphen zeichnen',sub:'Einheit 4',extra:'explorer',
+ex:`<p><b>5-Punkte-Methode:</b> Jede Welle hat pro Periode 5 Schlüsselpunkte, jeweils eine Viertelperiode auseinander.</p><ol><li>Mittellinie y = d einzeichnen.</li><li>Hochpunkt bei d + |a|, Tiefpunkt bei d − |a| markieren.</li><li>Periode p = 2π : b berechnen und in 4 Viertel teilen.</li><li>Bei x = c starten, die 5 Punkte setzen, weich verbinden.</li></ol><p>Sinus: Mitte → Hoch → Mitte → Tief → Mitte. Kosinus startet oben: Hoch → Mitte → Tief → Mitte → Hoch.</p>`,
+merk:['„Mitte – Hoch – Mitte – Tief – Mitte“ (Sinus).','„Hoch – Mitte – Tief – Mitte – Hoch“ (Kosinus).','x-Achse in π/2-Schritten beschriften, z. B. 2 Kästchen = π/2.'],
+v:[V.ggBook,Y('Sinusfunktion zeichnen Schritt für Schritt','Sinusfunktion zeichnen Schritt für Schritt Parameter')],
+k:[
+{q:'Wo liegt der erste Hochpunkt von f(x) = 2 · sin(x) + 1 (für x ≥ 0)?',o:['(π/2 | 2)','(π/2 | 3)','(π | 3)','(0 | 1)'],a:1,h:['Der Hochpunkt kommt nach einer Viertelperiode: 2π : 4.','Höhe: d + |a| = 1 + 2.'],s:'x = π/2, y = 1 + 2 = 3 → H(π/2 | 3).'},
+{q:'Welcher Punkt liegt NICHT auf f(x) = 2 · sin(x) + 1?',o:['(0 | 1)','(π | 1)','(3π/2 | −1)','(3π/2 | −3)'],a:3,h:['Mittellinie y = 1, Tiefpunkt bei 1 − 2.','Der Tiefpunkt liegt bei 3π/2 auf y = −1.'],s:'Tiefpunkt (3π/2 | −1). Der Punkt (3π/2 | −3) liegt nicht auf dem Graphen.'},
+{q:'Wo liegt der erste Hochpunkt von f(x) = sin(2x)?',o:['x = π/2','x = π/4','x = π','x = 2π'],a:1,h:['Periode p = 2π : 2 = π.','Hochpunkt nach einer Viertelperiode.'],s:'p = π, ein Viertel davon ist π/4.'},
+{q:'In welchen x-Abständen setzt du die 5 Punkte bei f(x) = cos(0,5x)?',o:['π/2','π','2π','4π'],a:1,h:['Periode p = 2π : 0,5 = 4π.','Viertelperiode = 4π : 4.'],s:'p = 4π → Abstand p/4 = π.'}
+]},
+{id:9,t:'Allgemeine Form',sub:'Einheit 4',
+ex:`<p class="formula">f(x) = a · sin( b · (x − c) ) + d</p><ul><li><b>a</b>: Amplitude (Streckung in y-Richtung)</li><li><b>b</b>: bestimmt die Periode p = 2π : b</li><li><b>c</b>: Verschiebung in x-Richtung</li><li><b>d</b>: Verschiebung in y-Richtung = Mittellinie</li></ul><p><b>Parameter aus dem Graphen ablesen:</b></p><ul><li>d = (Max + Min) : 2</li><li>a = (Max − Min) : 2</li><li>p = Abstand zweier Hochpunkte → b = 2π : p</li><li>c = x-Wert, an dem der Graph die Mittellinie steigend schneidet</li></ul><p><b>Achtung:</b> Manche Bücher schreiben a · sin(bx + c) + d. Dann ist die Verschiebung −c : b. Schau nach, welche Form eure Lehrkraft benutzt!</p>`,
+merk:['„Mitte = Mittelwert“: d liegt genau zwischen Max und Min.','„a wie Abstand“ von der Mittellinie bis zum Hochpunkt.','c-Suche: Wo geht die Welle auf der Mittellinie nach oben los?','Reihenfolge beim Ablesen: d → a → b → c.'],
+v:[V.sfSin,Y('Daniel Jung allgemeine Sinusfunktion Parameter ablesen','Daniel Jung allgemeine Sinusfunktion Parameter ablesen')],
+k:[
+{q:'Lies ab: d = ?',g:1,n:1,h:['Max = 3, Min = −1.','d = (3 + (−1)) : 2.'],s:'d = (3 − 1)/2 = 1.'},
+{q:'Lies ab: a = ?',g:1,n:2,h:['a = (Max − Min) : 2.','(3 − (−1)) : 2 = ?'],s:'a = 4/2 = 2.'},
+{q:'Lies ab: b = ?',g:1,n:2,h:['Wie weit ist es von einem Hochpunkt zum nächsten? Das ist die Periode p.','p = π → b = 2π : π.'],s:'p = π, b = 2π/π = 2. Also f(x) = 2 · sin(2x) + 1.'},
+{q:'Neuer Graph: Bestimme b.',g:2,o:['π/4','π/2','2','4'],a:1,h:['Hochpunkte bei x = 2 und x = 6.','p = 4 → b = 2π : 4.'],s:'p = 4, b = 2π/4 = π/2.'},
+{q:'Gleicher Graph: Wie groß ist c? (kleinster positiver Wert)',g:2,o:['0','1','2','3'],a:1,h:['Die Mittellinie ist y = 3.','Wo kreuzt der Graph y = 3 und steigt dabei?'],s:'Bei x = 1 kreuzt der Graph die Mittellinie steigend → c = 1. Insgesamt: f(x) = 2 · sin(π/2 · (x − 1)) + 3.'}
+]},
+{id:10,t:'Modellieren',sub:'Boss-Level',boss:1,extra:'model',
+ex:`<p>Viele Vorgänge wiederholen sich: Riesenrad, Ebbe und Flut, Tageslänge, Temperatur über den Tag. Dann ersetzt man x durch die Zeit t:</p><p class="formula">h(t) = a · sin( b · (t − c) ) + d</p><ol><li>Max und Min aus dem Text holen → d und a.</li><li>Wie lange dauert eine Wiederholung? → Periode p → b = 2π : p.</li><li>Wann ist der Wert auf Mittelhöhe und steigt? → c.</li><li>Kontrolle: einen Wert aus dem Text einsetzen.</li></ol><p><b>Interpretieren</b> heißt: Zahlen in den Sachzusammenhang übersetzen, z. B. „d = 22 bedeutet: Die Nabe ist 22 m hoch.“</p><p><b>Boss-Aufgabe Riesenrad:</b> Durchmesser 40 m, die Nabe (Mitte) ist 22 m hoch, eine Umdrehung dauert 8 Minuten. Bei t = 0 steigst du unten ein.</p>`,
+merk:['Reihenfolge „d-a-b-c“: Mitte, Ausschlag, Breite, Start.','Einheiten mitschreiben: t in Minuten, h in Metern.','Taschenrechner bei Sachaufgaben auf RAD!'],
+v:[Y('Sinusfunktion Anwendungsaufgabe Riesenrad','Sinusfunktion Anwendungsaufgabe Riesenrad'),Y('periodische Vorgänge modellieren Sinusfunktion','periodische Vorgänge modellieren Sinusfunktion Tageslänge')],
+k:[
+{q:'Riesenrad: d = ? (m)',n:22,h:['d ist die mittlere Höhe.','Die Nabe ist die Mitte des Rads.'],s:'d = 22 m.'},
+{q:'Riesenrad: a = ? (m)',n:20,h:['a ist der Abstand von der Mitte bis ganz oben.','Radius = Durchmesser : 2.'],s:'a = 40 : 2 = 20 m.'},
+{q:'Riesenrad: b = ?',o:['π/8','π/4','π/2','8'],a:1,h:['Die Periode ist p = 8 Minuten.','b = 2π : 8.'],s:'b = 2π/8 = π/4.'},
+{q:'Riesenrad: c = ? (Minuten)',n:2,h:['Bei t = 0 bist du unten. Wann bist du auf Nabenhöhe und fährst nach oben?','Nach einer Viertelumdrehung: 8 : 4.'],s:'Nach 2 min bist du auf 22 m und steigst → c = 2. Also h(t) = 20 · sin(π/4 · (t − 2)) + 22.'},
+{q:'Wie hoch bist du nach 4 Minuten? (m)',n:42,h:['Setze t = 4 ein: 20 · sin(π/4 · 2) + 22.','π/4 · 2 = π/2 und sin(π/2) = 1.'],s:'h(4) = 20 · 1 + 22 = 42 m – nach einer halben Umdrehung ganz oben ✔'},
+{q:'Was bedeutet der Funktionswert 2 m im Sachzusammenhang?',o:['Die Gondel ist ganz oben','Die Gondel ist am tiefsten Punkt (Einstieg)','Die Gondel ist auf Nabenhöhe','Das Rad steht still'],a:1,h:['Rechne d − a.','22 − 20 = 2 ist der kleinste Wert.'],s:'d − a = 2 m ist die tiefste Höhe → Einstiegspunkt.'},
+{q:'Bonus: Die Temperatur schwankt über den Tag zwischen 12 °C und 24 °C (Periode 24 h), am wärmsten ist es um 15 Uhr. Wie groß ist c in T(t) = a · sin(b(t − c)) + d?',n:9,h:['Vom steigenden Mittelwert bis zum Maximum vergeht eine Viertelperiode = 6 h.','15 − 6 = ?'],s:'c = 9: Um 9 Uhr sind es 18 °C und es wird wärmer. T(t) = 6 · sin(π/12 · (t − 9)) + 18.'}
+]},
+{id:11,t:'Altes Wissen',sub:'Bonus-Insel',bonus:1,
+ex:`<ul><li><b>Brüche addieren:</b> erst auf den gleichen Nenner bringen.</li><li><b>Prozent:</b> Prozentwert = Grundwert · p : 100.</li><li><b>Terme zusammenfassen:</b> nur Gleichartiges (x mit x, Zahlen mit Zahlen).</li><li><b>Klammern:</b> Minus vor der Klammer dreht alle Vorzeichen um, ein Faktor wird mit jedem Glied multipliziert.</li></ul>`,
+merk:['„Minus vor der Klammer – alles umdrehen.“','Durch 2 teilen = Nenner verdoppeln: (π/2) : 2 = π/4.'],
+v:[Y('Lehrerschmidt Brüche addieren','Lehrerschmidt Brüche addieren ungleichnamig'),Y('Lehrerschmidt Klammern auflösen','Lehrerschmidt Klammern auflösen Minusklammer')],
+k:[
+{q:'3/4 + 1/6 = ?',o:['4/10','11/12','4/24','5/6'],a:1,h:['Hauptnenner von 4 und 6 ist 12.','3/4 = 9/12 und 1/6 = 2/12.'],s:'9/12 + 2/12 = 11/12.'},
+{q:'15 % von 80 = ?',n:12,h:['W = G · p : 100.','80 · 15 : 100.'],s:'80 · 0,15 = 12.'},
+{q:'3x + 2 − x + 5 = ?',o:['2x + 7','4x + 7','2x + 3','3x + 7'],a:0,h:['x-Terme: 3x − x.','Zahlen: 2 + 5.'],s:'2x + 7.'},
+{q:'−2 · (x − 3) = ?',o:['−2x − 6','−2x + 6','2x − 6','−2x − 3'],a:1,h:['Die −2 mit jedem Glied multiplizieren.','(−2) · (−3) = ?'],s:'−2x + 6.'},
+{q:'(π/2) : 2 = ?',o:['π','π/4','π/2','2π'],a:1,h:['Durch 2 teilen heißt: Nenner verdoppeln.','π/(2·2).'],s:'π/4.'}
+]}
+];
+
+const G={
+ 1:{x0:-.3,x1:2*P+.3,y0:-2,y1:4,pi:1,fns:[{f:x=>2*Math.sin(2*x)+1,c:'var(--coral)'}]},
+ 2:{x0:-.5,x1:9.5,y0:0,y1:6,fns:[{f:x=>2*Math.sin(P/2*(x-1))+3,c:'var(--coral)'}]}
+};
+const PLAN=[
+ {n:'Einheit 1',t:'Aufwärmen',l:[1,2,3],d:'Einheitskreis, Vorzeichen und Symmetrie zügig wiederholen – das ist schon abgehakt, also eher Tempo und Sicherheit.',hw:'Hausaufgabe: Wurzel-Trick-Tabelle (0° bis 90°) auf eine Karteikarte.'},
+ {n:'Einheit 2',t:'Rechnen',l:[4,5,11],d:'Bogenmaß, Taschenrechner-Modus und die zweite Lösung bei sin(α) = k. Dazu die Bonus-Insel „Altes Wissen“.',hw:'Hausaufgabe: 10 Winkel hin und her umrechnen.'},
+ {n:'Einheit 3',t:'Die Welle verändern',l:[6,7],d:'a und b (strecken, stauchen, Periode), dann c und d (verschieben). Der Kern der KA – hier Zeit lassen.',hw:'Hausaufgabe: 4 Funktionen in Worten beschreiben („2 nach oben, Periode π …“).'},
+ {n:'Einheit 4',t:'Zeichnen & ablesen',l:[8,9],d:'5-Punkte-Methode auf Karopapier, Graph-Explorer zur Kontrolle, dann Parameter aus Graphen ablesen.',hw:'Hausaufgabe: 2 Graphen von Hand zeichnen und mit dem Explorer prüfen.'},
+ {n:'Einheit 5',t:'Boss & Probe-KA',l:[10],d:'Modellieren mit t (nach der Unterrichtsstunde am Montag), dann alle gesammelten Fragen klären und eine Probe-KA ohne Tipps.',hw:'Tag vor der KA: nur Merkhilfen und Fehlerheft lesen, früh schlafen.'}
+];
+
+let S={done:{},hints:{},wrong:{},qs:[],note:{}};
+let cur=null,resetArm=0;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tid=(l,i)=>l.id+'-'+i;
+const allT=L.flatMap(l=>l.k.map((t,i)=>tid(l,i)));
+const XP=[10,7,5,2];
+function load(){try{return JSON.parse(localStorage.getItem('sinusSurf1'))}catch(e){return null}}
+function save(){try{localStorage.setItem('sinusSurf1',JSON.stringify(S))}catch(e){}}
+const fmtN=v=>(v<0?'−':'')+String(Math.round(Math.abs(v)*100)/100).replace('.',',');
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function fracPi(n,d){if(n===0)return'0';const g=gcd(Math.abs(n),d),a=Math.abs(n)/g,b=d/g;return(n<0?'−':'')+(a===1?'':a)+'π'+(b===1?'':'/'+b)}
+const fmtPi=k=>fracPi(k,2);
+
+/* plotting */
+let clipN=0;
+function plot(el,c){
+ const w=Math.max(260,el.clientWidth||320),h=Math.round(Math.min(300,Math.max(200,w*.5)));
+ const m={l:34,r:10,t:10,b:26},X=x=>m.l+(x-c.x0)/(c.x1-c.x0)*(w-m.l-m.r),Yp=y=>m.t+(c.y1-y)/(c.y1-c.y0)*(h-m.t-m.b);
+ const id='cl'+(++clipN);
+ let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="Funktionsgraph"><defs><clipPath id="${id}"><rect x="${m.l}" y="${m.t}" width="${w-m.l-m.r}" height="${h-m.t-m.b}"/></clipPath></defs>`;
+ const sx=c.pi?P/2:(c.sx||1),px=sx/(c.x1-c.x0)*(w-m.l-m.r),ev=px<30?(px<16?4:2):1;
+ for(let k=Math.ceil(c.x0/sx);k*sx<=c.x1+1e-9;k++){const p=X(k*sx);s+=`<line x1="${p}" x2="${p}" y1="${m.t}" y2="${h-m.b}" class="gr"/>`;if(k!==0&&k%ev===0)s+=`<text x="${p}" y="${h-7}" class="tl" text-anchor="middle">${c.pi?fmtPi(k):k*sx}</text>`}
+ const sy=c.sy||1,py=sy/(c.y1-c.y0)*(h-m.t-m.b),ey=py<18?2:1;
+ for(let k=Math.ceil(c.y0/sy);k*sy<=c.y1+1e-9;k++){const p=Yp(k*sy);s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${p}" y2="${p}" class="gr"/>`;if(k!==0&&k%ey===0)s+=`<text x="${m.l-6}" y="${p+4}" class="tl" text-anchor="end">${fmtN(k*sy)}</text>`}
+ if(c.y0<=0&&c.y1>=0)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Yp(0)}" y2="${Yp(0)}" class="ax"/>`;
+ if(c.x0<=0&&c.x1>=0)s+=`<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${h-m.b}" class="ax"/>`;
+ if(c.xl)s+=`<text x="${w-m.r}" y="${Yp(c.y0)-6}" class="tl" text-anchor="end">${c.xl}</text>`;
+ if(c.yl)s+=`<text x="${m.l+6}" y="${m.t+12}" class="tl">${c.yl}</text>`;
+ s+=`<g clip-path="url(#${id})">`;
+ for(const fn of c.fns){let d='';for(let i=0;i<=400;i++){const x=c.x0+(c.x1-c.x0)*i/400;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Yp(fn.f(x)).toFixed(1)}s+=`<path d="${d}" fill="none" stroke="${fn.c}" stroke-width="${fn.w||3}" ${fn.dash?'stroke-dasharray="6 5"':''} stroke-linecap="round"/>`}
+ s+='</g>';
+ for(const fn of c.fns)if(fn.lab)s+=`<text x="${X(fn.lx)}" y="${Yp(fn.f(fn.lx))-9}" fill="${fn.c}" class="fl" text-anchor="middle">${fn.lab}</text>`;
+ el.innerHTML=s+'</svg>';
+}
+
+/* widgets */
+const W={
+ circle:()=>`<div class="box uc"><svg id="ucS" viewBox="-1.45 -1.45 2.9 2.9" aria-label="Einheitskreis"></svg><div><label for="ang"><b>Winkel α = <span id="angV"></span></b></label><input type="range" id="ang" min="0" max="360" step="5" value="30"><p id="ucT"></p></div></div>`,
+ symm:()=>`<div class="box"><h4>sin und cos im Vergleich</h4><div class="graph" data-p="symm"></div></div>`,
+ ab:()=>`<div class="box"><h4>So wirken a und b</h4><div class="graph" data-p="ab"></div></div>`,
+ cd:()=>`<div class="box"><h4>So wirken c und d</h4><div class="graph" data-p="cd"></div></div>`,
+ model:()=>`<div class="box"><h4>Höhe der Gondel über die Zeit</h4><div class="graph" data-p="model"></div></div>`,
+ explorer:()=>`<div class="box ex"><h4>Graph-Explorer</h4><p class="hw">Stell die Parameter ein und vergleiche mit der grauen Grundfunktion.</p><label for="eT">Funktion <select id="eT"><option value="sin">sin</option><option value="cos">cos</option></select></label><div class="formula" id="eF"></div><div class="graph" id="eG"></div><div class="exg"><label>a = <span id="eav"></span><input type="range" id="ea" min="-3" max="3" step="0.5" value="2"></label><label>b = <span id="ebv"></span><input type="range" id="eb" min="0.5" max="4" step="0.5" value="1"></label><label>c = <span id="ecv"></span><input type="range" id="ec" min="-8" max="8" step="1" value="0"></label><label>d = <span id="edv"></span><input type="range" id="ed" min="-3" max="3" step="0.5" value="1"></label></div><p id="eI"></p></div>`
+};
+const PL={
+ symm:{x0:-2*P,x1:2*P,y0:-1.5,y1:1.5,pi:1,fns:[{f:Math.sin,c:'var(--coral)',lab:'sin',lx:P/2},{f:Math.cos,c:'var(--blue)',lab:'cos',lx:-2*P+.35}]},
+ ab:{x0:0,x1:2*P,y0:-2.6,y1:2.6,pi:1,fns:[{f:Math.sin,c:'#8a9ba5',w:2,dash:1,lab:'sin x',lx:3*P/2},{f:x=>2*Math.sin(x),c:'var(--coral)',lab:'2·sin x',lx:P/2},{f:x=>Math.sin(2*x),c:'var(--blue)',lab:'sin 2x',lx:P/4+.05}]},
+ cd:{x0:0,x1:2*P,y0:-1.5,y1:2.6,pi:1,fns:[{f:Math.sin,c:'#8a9ba5',w:2,dash:1,lab:'sin x',lx:3*P/2},{f:x=>Math.sin(x)+1,c:'var(--coral)',lab:'sin x + 1',lx:P/2},{f:x=>Math.sin(x-P/2),c:'var(--blue)',lab:'sin(x − π/2)',lx:P+.2}]},
+ model:{x0:0,x1:16,y0:0,y1:46,sx:2,sy:10,xl:'t in min',yl:'h in m',fns:[{f:t=>22+0*t,c:'#8a9ba5',w:2,dash:1},{f:t=>20*Math.sin(P/4*(t-2))+22,c:'var(--coral)',lab:'h(t)',lx:4}]}
+};
+function drawUC(){
+ const a=+$('ang').value,r=a*P/180,c=Math.cos(r),s=Math.sin(r);
+ let g=`<circle r="1" fill="none" stroke="var(--line)" stroke-width=".03"/><line x1="-1.35" x2="1.35" y1="0" y2="0" stroke="var(--mut)" stroke-width=".02"/><line y1="-1.35" y2="1.35" x1="0" x2="0" stroke="var(--mut)" stroke-width=".02"/>`;
+ g+=`<path d="M .25 0 A .25 .25 0 ${a>180?1:0} 0 ${(.25*c).toFixed(3)} ${(-.25*s).toFixed(3)}" fill="none" stroke="var(--sun)" stroke-width=".04"/>`;
+ g+=`<line x1="0" y1="0" x2="${c}" y2="${-s}" stroke="var(--ink)" stroke-width=".025"/><line x1="0" y1="0" x2="${c}" y2="0" stroke="var(--blue)" stroke-width=".07" stroke-linecap="round"/><line x1="${c}" y1="0" x2="${c}" y2="${-s}" stroke="var(--coral)" stroke-width=".07" stroke-linecap="round"/><circle cx="${c}" cy="${-s}" r=".07" fill="var(--ink)"/>`;
+ g+=`<text x="1.05" y="-.06" font-size=".14" fill="var(--mut)">x</text><text x=".06" y="-1.2" font-size=".14" fill="var(--mut)">y</text>`;
+ $('ucS').innerHTML=g;
+ const ex=exact(a),q=a%90===0?'auf einer Achse':['I','II','III','IV'][Math.floor(a/90)]+'. Quadrant';
+ const g2=gcd(a,180);
+ $('angV').textContent=a+'° = '+(a===0?'0':fracPi(a/g2,180/g2));
+ $('ucT').innerHTML=`<b class="cb">cos α = ${ex?ex[1]+' ≈ ':''}${fmtN(c)}</b><br><b class="sb">sin α = ${ex?ex[0]+' ≈ ':''}${fmtN(s)}</b><br>${q}`;
+}
+function exact(a){
+ if(a%30&&a%45)return null;let r=a%180;r=r>90?180-r:r;
+ const bs={0:'0',30:'1/2',45:'√2/2',60:'√3/2',90:'1'},bc={0:'1',30:'√3/2',45:'√2/2',60:'1/2',90:'0'};
+ const ss=a>180&&a<360?'−':'',cs=a>90&&a<270?'−':'';
+ const S1=bs[r]==='0'?'0':ss+bs[r],C1=bc[r]==='0'?'0':cs+bc[r];return[S1,C1];
+}
+function drawEx(){
+ const T=$('eT').value,a=+$('ea').value,b=+$('eb').value,k=+$('ec').value,d=+$('ed').value,c=k*P/4,F=Math[T];
+ $('eav').textContent=fmtN(a);$('ebv').textContent=fmtN(b);$('ecv').textContent=fracPi(k,4);$('edv').textContent=fmtN(d);
+ const aS=a===1?'':a===-1?'−':fmtN(a)+' · ',bS=b===1?'':fmtN(b),inner=k===0?bS+'x':(b===1?'':bS)+(b===1?'':'(')+'x '+(k>0?'− ':'+ ')+fracPi(Math.abs(k),4)+(b===1?'':')'),dS=d===0?'':(d>0?' + ':' − ')+fmtN(Math.abs(d));
+ $('eF').textContent=a===0?'f(x) = '+fmtN(d):'f(x) = '+aS+T+'('+inner+')'+dS;
+ plot($('eG'),{x0:-P,x1:3*P,y0:-4.5,y1:4.5,pi:1,fns:[{f:F,c:'#8a9ba5',w:2,dash:1},{f:x=>a*F(b*(x-c))+d,c:'var(--coral)'}]});
+ const p=Math.round(2/b*100)/100;
+ $('eI').innerHTML=`Amplitude |a| = <b>${fmtN(Math.abs(a))}</b>${a<0?' (an der x-Achse gespiegelt)':''} · Periode p = 2π : ${fmtN(b)} = <b>${p===1?'':fmtN(p)}π</b> · ${k===0?'keine x-Verschiebung':'<b>'+fracPi(Math.abs(k),4)+'</b> nach '+(k>0?'rechts':'links')} · Mittellinie <b>y = ${fmtN(d)}</b> · Wertebereich <b>[${fmtN(d-Math.abs(a))}; ${fmtN(d+Math.abs(a))}]</b>`;
+}
+
+/* render */
+function stars(l){const ids=l.k.map((t,i)=>tid(l,i)),n=ids.filter(i=>S.done[i]!=null).length,r=n/ids.length;return r===1?'★★★':r>=.6?'★★☆':r>0?'★☆☆':'☆☆☆'}
+function hero(){
+ const tot=allT.reduce((s,i)=>s+(S.done[i]||0),0),mx=allT.length*10,p=tot/mx;
+ $('xpFill').style.width=(p*100)+'%';$('xpTxt').textContent=tot+' / '+mx+' XP';
+ const wave=(amp,ph,base)=>{let d='M0 200 L0 '+base;for(let x=0;x<=1000;x+=10)d+=' L'+x+' '+(base+amp*Math.sin(x/1000*4*P+ph)).toFixed(1);return d+' L1000 200Z'};
+ $('wBack').setAttribute('d',wave(22,1,120));$('wFront').setAttribute('d',wave(26,0,150));
+ const x=70+860*p,y=150+26*Math.sin(x/1000*4*P),sl=26*4*P/1000*Math.cos(x/1000*4*P);
+ $('surf').setAttribute('transform',`translate(${x} ${y-4}) rotate(${(Math.atan(sl)*180/P).toFixed(1)})`);
+}
+function renderMap(){
+ $('map').innerHTML=L.map((l,i)=>{const ids=l.k.map((t,j)=>tid(l,j)),n=ids.filter(x=>S.done[x]!=null).length,cl=(n===ids.length?' dn':n?' st':'')+(l.boss?' boss':'')+(l.bonus?' bonus':''),off=(l.bonus?8:38+30*Math.sin(i*P/3.2));
+ return `<div class="nodeRow" style="padding-left:calc(${off}% - 40px)"><button class="node${cl}" data-l="${l.id}" aria-label="Level ${l.id}: ${l.t}">${l.bonus?'+':l.id}<span class="nl">${l.t}<small>${l.sub} · <span class="stars">${stars(l)}</span></small></span></button></div>`}).join('');
+}
+function renderPlan(){
+ $('steps').innerHTML=PLAN.map(p=>`<div class="step"><b class="n">${p.n}</b><h3>${p.t}</h3>${p.l.map(i=>{const l=L.find(x=>x.id===i);return `<button class="chip" data-l="${i}">${l.bonus?'Bonus':'Level '+i}: ${l.t}</button>`}).join('')}<p>${p.d}</p><p class="hw">${p.hw}</p></div>`).join('');
+}
+function renderQs(){
+ $('qList').innerHTML=S.qs.length?S.qs.map((q,i)=>`<li><span>${esc(q.t)}<small>Level ${q.l}: ${esc((L.find(x=>x.id===q.l)||{}).t||'')}</small></span><button class="x delq" data-i="${i}" aria-label="Frage löschen">✕</button></li>`).join(''):'<li><span class="hw">Noch keine Fragen notiert.</span></li>';
+}
+function taskHTML(l,t,i){
+ const id=tid(l,i),dn=S.done[id]!=null,n=S.hints[id]||0,w=S.wrong[id]||[];
+ let h=`<div class="task" data-t="${id}"><p class="q">${i+1}. ${t.q}</p>`;
+ if(t.g)h+=`<div class="graph" data-gg="${t.g}"></div>`;
+ if(t.o)h+=`<div class="opts">${t.o.map((o,j)=>`<button class="opt${dn&&j===t.a?' ok':w.includes(j)?' no':''}" data-j="${j}">${o}</button>`).join('')}</div>`;
+ else h+=`<div class="num"><input id="in-${id}" inputmode="decimal" autocomplete="off" aria-label="Antwort" placeholder="Antwort"${dn?' value="'+fmtN(t.n).replace('−','-')+'"':''}><button class="chk">Prüfen</button></div>`;
+ h+=`<div class="fb${dn?' ok':''}">${dn?'Gelöst! +'+S.done[id]+' XP':''}</div><div class="hints">${hintsHTML(t,n)}</div>`;
+ if(n<3)h+=`<button class="hb">${['Ich komme nicht weiter','Noch ein Tipp','Lösungsweg zeigen'][n]}</button>`;
+ return h+'</div>';
+}
+const hintsHTML=(t,n)=>t.h.slice(0,Math.min(n,2)).map((x,j)=>`<div class="hint"><b>Tipp ${j+1}:</b> ${x}</div>`).join('')+(n>=3?`<div class="hint sol"><b>Lösungsweg:</b> ${t.s}</div>`:'');
+function openLevel(id){
+ const l=L.find(x=>x.id===+id);if(!l)return;cur=l;
+ const i=L.indexOf(l),prev=L[i-1],next=L[i+1];
+ $('shT').textContent=(l.bonus?'Bonus':'Level '+l.id)+': '+l.t;
+ $('shB').innerHTML=`<div class="box"><h4>Erklärung</h4>${l.ex}</div>${l.extra?W[l.extra]():''}<div class="box merk"><h4>Merkhilfen</h4><ul>${l.merk.map(m=>`<li>${m}</li>`).join('')}</ul></div><div class="box vids"><h4>Videos &amp; Mitmachen</h4>${l.v.map(v=>`<a href="${v.u}" target="_blank" rel="noopener"><em class="${v.s==='GeoGebra'?'g':v.s==='YouTube'?'':'s'}">${v.s==='YouTube'?'YouTube-Suche':v.s}</em><span>${v.t}</span></a>`).join('')}</div><div class="box"><h4>Aufgaben</h4>${l.k.map((t,j)=>taskHTML(l,t,j)).join('')}</div><div class="box"><h4>Frage notieren</h4><p class="hw">Etwas unklar? Schreib es auf – es landet in „Meine Fragen“ für die Nachhilfe.</p><textarea id="qn" placeholder="z. B. Warum ist sin(x − 2) nach rechts verschoben?">${esc(S.note[l.id]||'')}</textarea><p><button class="btn" id="saveQ">Frage speichern</button> <span id="qMsg" class="hw"></span></p></div><div class="navL">${prev?`<button class="btn alt" data-l="${prev.id}">← ${prev.t}</button>`:'<span></span>'}${next?`<button class="btn" data-l="${next.id}">${next.t} →</button>`:'<button class="btn" id="close2">Zur Karte</button>'}</div>`;
+ $('sheet').classList.add('open');$('sheet').scrollTop=0;document.body.style.overflow='hidden';
+ drawSheet();
+}
+function drawSheet(){
+ if(!cur)return;
+ document.querySelectorAll('#shB [data-p]').forEach(e=>plot(e,PL[e.dataset.p]));
+ document.querySelectorAll('#shB [data-gg]').forEach(e=>plot(e,G[e.dataset.gg]));
+ if($('ucS'))drawUC();if($('eG'))drawEx();
+}
+function closeSheet(){$('sheet').classList.remove('open');document.body.style.overflow='';cur=null;renderMap();}
+function refreshTask(el){const [lid,i]=el.dataset.t.split('-').map(Number),l=L.find(x=>x.id===lid),t=l.k[i];const tmp=document.createElement('div');tmp.innerHTML=taskHTML(l,t,i);const nw=tmp.firstElementChild;el.replaceWith(nw);const g=nw.querySelector('[data-gg]');if(g)plot(g,G[g.dataset.gg]);return nw}
+function check(el,ok,j){
+ const id=el.dataset.t;
+ if(ok){if(S.done[id]==null)S.done[id]=XP[Math.min(S.hints[id]||0,3)];}
+ else if(j!=null){S.wrong[id]=[...new Set([...(S.wrong[id]||[]),j])];}
+ save();hero();
+ const nw=refreshTask(el);
+ if(!ok){const f=nw.querySelector('.fb');f.className='fb no';f.textContent='Noch nicht – probier’s nochmal oder hol dir einen Tipp.'}
+}
+function all(){hero();renderPlan();renderMap();renderQs();}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l){openLevel(b.dataset.l);return}
+ if(b.id==='close'||b.id==='close2'){closeSheet();return}
+ if(b.id==='go'){const nx=L.find(l=>l.k.some((t,i)=>S.done[tid(l,i)]==null))||L[0];openLevel(nx.id);return}
+ const tk=b.closest('.task');
+ if(b.classList.contains('opt')&&tk){const [lid,i]=tk.dataset.t.split('-').map(Number),t=L.find(x=>x.id===lid).k[i],j=+b.dataset.j;check(tk,j===t.a,j);return}
+ if(b.classList.contains('chk')&&tk){const [lid,i]=tk.dataset.t.split('-').map(Number),t=L.find(x=>x.id===lid).k[i],raw=tk.querySelector('input').value.trim().replace(/−/g,'-').replace(',','.'),v=parseFloat(raw);check(tk,raw!==''&&!isNaN(v)&&Math.abs(v-t.n)<=(t.tol||.001));return}
+ if(b.classList.contains('hb')&&tk){const id=tk.dataset.t;S.hints[id]=Math.min((S.hints[id]||0)+1,3);save();const nw=refreshTask(tk);nw.querySelector('.hints').lastElementChild?.scrollIntoView({block:'nearest'});return}
+ if(b.id==='saveQ'&&cur){const t=$('qn').value.trim();if(!t){$('qMsg').textContent='Erst eine Frage eintippen.';return}S.qs.push({l:cur.id,t});S.note[cur.id]='';$('qn').value='';save();renderQs();$('qMsg').textContent='Gespeichert – siehe „Meine Fragen“.';return}
+ if(b.classList.contains('delq')){S.qs.splice(+b.dataset.i,1);save();renderQs();return}
+ if(b.id==='copyQ'){const txt=S.qs.map(q=>'Level '+q.l+': '+q.t).join('\n')||'Keine Fragen';navigator.clipboard?.writeText(txt).then(()=>$('copyMsg').textContent='Kopiert!',()=>$('copyMsg').textContent='Kopieren nicht möglich.');return}
+ if(b.id==='reset'){if(!resetArm){resetArm=1;b.textContent='Wirklich? Nochmal tippen';setTimeout(()=>{resetArm=0;b.textContent='Fortschritt zurücksetzen'},4000);return}S={done:{},hints:{},wrong:{},qs:[],note:{}};save();resetArm=0;b.textContent='Fortschritt zurücksetzen';all();}
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.id==='ang')drawUC();
+ else if(['ea','eb','ec','ed','eT'].includes(t.id))drawEx();
+ else if(t.id==='qn'&&cur){S.note[cur.id]=t.value;save()}
+});
+document.addEventListener('change',e=>{if(e.target.id==='eT')drawEx()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.matches('.num input')){e.target.closest('.num').querySelector('.chk').click()}
+ if(e.key==='Escape'&&cur)closeSheet();
+});
+const ro=new ResizeObserver(()=>{if(cur)drawSheet()});ro.observe(document.body);
+
+const inArt=!!window.claude||/claude/.test(location.hostname);
+document.querySelectorAll('[data-ab]').forEach(a=>{a.href=(inArt?'https://claude.ai/artifact/432Z4Lq6aP57ZkciCmtb4C':'arbeitsblatt.html')+'#'+a.dataset.ab;a.target=inArt?'_blank':'_self';a.rel='noopener'});
+function start(d){const st=(d&&d.S)||load();if(st)S=Object.assign({done:{},hints:{},wrong:{},qs:[],note:{}},st);all();}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
