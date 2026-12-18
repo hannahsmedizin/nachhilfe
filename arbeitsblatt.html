@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinus-Surf – Arbeitsblatt interaktiv</title>
+<meta name="claude:search" content="Interaktives Mathe-Arbeitsblatt zu Sinus- und Kosinusfunktionen mit vier Bereichen: Graph-Detektiv mit Schiebereglern zum Nachbauen von Graphen, digitale Karteikarten zum Umdrehen, eine Probe-Klassenarbeit mit 45-Minuten-Timer und Auswertung sowie Alltagsaufgaben zu Tageslänge, Riesenrad und Blutdruck. Ozeanblaues Design mit Koralle-Akzent, wie eine Lern-App.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2faf9,#06182a);--ink:light-dark(#0c2433,#e4f2f5);--mut:light-dark(#47616e,#9dbbc6);--card:light-dark(#fff,#0d2a3d);--line:light-dark(#cfe4e7,#1d4258);--deep:light-dark(#0a4a68,#041120);--sea:#1b7fa6;--coral:#ff6a48;--sun:#ffc63d;--blue:#2f7df6;--ok:#1f9d6b;--bad:#e0453a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(26px,4.5vw,34px)}h3{font-size:20px}
+a{color:var(--sea)}button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--coral);color:#fff;font-weight:800}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#e4f4f7;padding:26px 0 0}
+.top h1{font-size:clamp(34px,6vw,50px);color:#fff}
+.top p{margin:0 0 16px;color:#c9e7ef;max-width:640px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory}
+.tab{flex:none;scroll-snap-align:start;min-height:48px;padding:10px 18px;border:0;border-radius:16px 16px 0 0;background:#ffffff1f;color:#e4f4f7;font:600 17px Fredoka,sans-serif}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1>Sinus-Surf: Arbeitsblatt</h1>
+    <p>Vier Trainingsbereiche zum Weiterüben – Graphen knacken, Karteikarten, Probe-KA unter Zeit und Sinus im echten Leben.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="graph" aria-selected="true">Graph-Detektiv</button>
+      <button class="tab" role="tab" data-tab="karten" aria-selected="false">Karteikarten</button>
+      <button class="tab" role="tab" data-tab="ka" aria-selected="false">Probe-KA</button>
+      <button class="tab" role="tab" data-tab="alltag" aria-selected="false">Alltag</button>
+    </div>
+  </div>
+</header>
+
+<style>
+main{padding:22px 0 60px}
+.pane{display:none}.pane.on{display:block}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.merk{background:light-dark(#fff6dc,#2b2408);border-color:#f0c64a}
+.hw{color:var(--mut);font-size:14px}
+.q{font-weight:700;margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opt.no{border-color:var(--bad);color:var(--bad)}.opt.sel{border-color:var(--sea);background:light-dark(#dff0f6,#123a50)}
+.fb{min-height:1.4em;font-weight:800;margin-top:6px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.hb{margin-top:6px;background:none;border:2px solid var(--coral);color:var(--coral);border-radius:99px;padding:6px 14px;min-height:40px;font-weight:800;font-size:14px}
+.hint{background:light-dark(#fff0eb,#3a1a12);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15px}
+.hint.sol{background:light-dark(#e6f7ef,#0f3326)}
+.gr{stroke:var(--line);stroke-width:1}.ax{stroke:var(--mut);stroke-width:1.6}
+.tl{fill:var(--mut);font:12px Nunito,sans-serif}
+.num input,.ka input{font-size:16px;min-height:44px;width:130px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.num{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.num button{min-height:44px;padding:8px 16px;border-radius:12px;border:0;background:var(--sea);color:#fff;font-weight:800}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:4px 18px}
+.sl label{font-weight:700;font-size:15px}
+input[type=range]{width:100%;min-height:36px;accent-color:var(--coral)}
+select{font-size:16px;min-height:44px;border-radius:10px;padding:6px 10px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.formula{font:700 19px Fredoka,sans-serif;color:var(--sea);margin:6px 0}
+.badge{display:inline-block;background:var(--ok);color:#fff;border-radius:99px;padding:3px 12px;font-weight:800;font-size:14px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pager button{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.pager button.on{border-color:var(--coral);color:var(--coral)}.pager button.dn{background:var(--ok);border-color:var(--ok);color:#fff}
+</style>
+<main class="wrap">
+
+<section class="pane on" id="p-graph" role="tabpanel">
+  <h2>Graph-Detektiv</h2>
+  <div class="box merk"><b>Ablese-Rezept:</b> d = (Max + Min) : 2 · a = (Max − Min) : 2 · Periode p = Abstand zweier Hochpunkte, b = 2π : p · c = x-Wert, an dem der Graph die Mittellinie steigend schneidet.</div>
+  <h3>Teil A – Welche Funktion ist das?</h3>
+  <div class="pager" id="gaPager"></div>
+  <div class="box" id="gaBox"></div>
+  <h3>Teil B – Bau den Graphen nach</h3>
+  <p class="hw">Die gestrichelte Kurve ist das Ziel. Stell die Regler so ein, dass deine Kurve genau darauf liegt.</p>
+  <div class="pager" id="gbPager"></div>
+  <div class="box" id="gbBox">
+    <p class="q" id="gbQ"></p>
+    <div id="gbG"></div>
+    <div class="formula" id="gbF"></div>
+    <label style="font-weight:700">Funktion <select id="gT"><option value="sin">sin</option><option value="cos">cos</option></select></label>
+    <div class="sl">
+      <label>a = <span id="gav"></span><input type="range" id="ga" min="-3" max="3" step="0.5" value="1"></label>
+      <label>b = <span id="gbv"></span><input type="range" id="gb" min="0.5" max="3" step="0.5" value="1"></label>
+      <label>c = <span id="gcv"></span><input type="range" id="gc" min="-8" max="8" step="1" value="0"></label>
+      <label>d = <span id="gdv"></span><input type="range" id="gd" min="-3" max="3" step="0.5" value="0"></label>
+    </div>
+    <div class="fb" id="gbFb"></div>
+  </div>
+</section>
+
+<style>
+.deck{perspective:1000px;margin:10px 0}
+.fc{position:relative;height:250px;border:0;padding:0;background:none;width:100%;display:block}
+.fc .in{position:absolute;inset:0;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .sd{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 24px;text-align:center;font:600 22px/1.3 Fredoka,sans-serif}
+.fc .fr{background:var(--card);border:3px solid var(--line);color:var(--ink)}
+.fc .bk{background:var(--deep);color:#fff;transform:rotateY(180deg);font-family:Nunito,sans-serif;font-weight:800;font-size:20px}
+.fc small{position:absolute;top:14px;left:18px;font:800 13px Nunito,sans-serif;color:var(--coral)}
+.fc .bk small{color:var(--sun)}
+.kbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.stat{display:flex;gap:16px;flex-wrap:wrap;font-weight:800;margin:8px 0}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--card);color:var(--ink);font-weight:700;font-size:14px;min-height:38px}
+.chip.on{background:var(--sea);border-color:var(--sea);color:#fff}
+</style>
+<section class="pane" id="p-karten" role="tabpanel">
+  <h2>Karteikarten</h2>
+  <p>Tippe auf die Karte zum Umdrehen. „Wusste ich“ legt sie weg, „Nochmal“ schiebt sie ein paar Karten nach hinten.</p>
+  <div class="chips" id="kTopics"></div>
+  <div class="stat"><span id="kLeft"></span><span id="kKnown" style="color:var(--ok)"></span></div>
+  <div class="bar"><i id="kBar"></i></div>
+  <div class="deck"><button class="fc" id="fc" aria-label="Karte umdrehen"><div class="in"><div class="sd fr"><small id="kTag"></small><span id="kQ"></span></div><div class="sd bk"><small>Antwort</small><span id="kA"></span></div></div></button></div>
+  <div class="kbtn"><button class="btn" id="kYes" style="background:var(--ok)">Wusste ich ✓</button><button class="btn" id="kNo">Nochmal ✗</button><button class="btn alt" id="kShuffle">Mischen</button><button class="btn alt" id="kReset">Alle zurück in den Stapel</button></div>
+</section>
+
+<style>
+.kaHead{position:sticky;top:0;z-index:3;background:var(--deep);color:#fff;border-radius:0 0 16px 16px;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.timer{font:700 26px Fredoka,sans-serif;color:var(--sun)}
+.item{border-top:2px dashed var(--line);padding:12px 0}
+.item:first-of-type{border-top:0}
+.pts{float:right;color:var(--mut);font-size:13px;font-weight:800}
+.res{font:700 40px Fredoka,sans-serif;color:var(--coral)}
+.selfp{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+</style>
+<section class="pane" id="p-ka" role="tabpanel">
+  <h2>Probe-Klassenarbeit</h2>
+  <div id="kaStart" class="box"><p><b>45 Minuten · 52 Punkte.</b> Keine Tipps, wie in der echten KA. Taschenrechner erlaubt, außer bei Aufgabe 1. Zeichenaufgaben machst du auf Papier – nach dem Abgeben vergibst du dir die Punkte dafür selbst anhand der Lösung.</p><button class="btn" id="kaGo">Probe-KA starten</button></div>
+  <div id="kaRun" hidden>
+    <div class="kaHead"><span class="timer" id="kaT">45:00</span><span style="flex:1" id="kaL">verbleibend</span><button class="btn" id="kaSubmit">Abgeben</button></div>
+    <div id="kaItems"></div>
+  </div>
+  <div id="kaRes" class="box" hidden></div>
+</section>
+
+<section class="pane" id="p-alltag" role="tabpanel">
+  <h2>Sinus im Alltag</h2>
+  <div class="box merk"><b>Modellier-Rezept:</b> d = Mittelwert · a = halbe Schwankung · Periode p ablesen, b = 2π : p · c = Zeitpunkt, an dem der Wert auf Mittelhöhe ist und steigt. Die Zahlen sind vereinfacht.</div>
+  <div class="pager" id="alPager"></div>
+  <div class="box" id="alBox"></div>
+</section>
+</main>
+
+<script>
+{
+const P=Math.PI,$=i=>document.getElementById(i);
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const fmtN=v=>(v<0?'−':'')+String(Math.round(Math.abs(v)*1000)/1000).replace('.',',');
+function fracPi(n,d){if(n===0)return'0';const g=gcd(Math.abs(n),d),a=Math.abs(n)/g,b=d/g;return(n<0?'−':'')+(a===1?'':a)+'π'+(b===1?'':'/'+b)}
+let S={tab:'graph',ga:{},gaH:{},gaW:{},gaI:0,gb:{},gbI:0,known:[],topic:'Alle',ka:null,al:{},alI:0,alH:{}};
+function load(){try{return JSON.parse(localStorage.getItem('sinusAB1'))}catch(e){return null}}
+function save(){try{localStorage.setItem('sinusAB1',JSON.stringify(S))}catch(e){}}
+
+/* plot */
+let cn=0;
+function plot(el,c){
+ const w=Math.max(260,el.clientWidth||320),h=Math.round(Math.min(300,Math.max(200,w*.5)));
+ const m={l:38,r:10,t:10,b:26},X=x=>m.l+(x-c.x0)/(c.x1-c.x0)*(w-m.l-m.r),Y=y=>m.t+(c.y1-y)/(c.y1-c.y0)*(h-m.t-m.b),id='c'+(++cn);
+ let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="Funktionsgraph"><defs><clipPath id="${id}"><rect x="${m.l}" y="${m.t}" width="${w-m.l-m.r}" height="${h-m.t-m.b}"/></clipPath></defs>`;
+ const sx=c.pi?P/2:(c.sx||1),px=sx/(c.x1-c.x0)*(w-m.l-m.r),ev=px<30?(px<16?4:2):1;
+ for(let k=Math.ceil(c.x0/sx-1e-9);k*sx<=c.x1+1e-9;k++){const p=X(k*sx);s+=`<line x1="${p}" x2="${p}" y1="${m.t}" y2="${h-m.b}" class="gr"/>`;if(k!==0&&k%ev===0)s+=`<text x="${p}" y="${h-7}" class="tl" text-anchor="middle">${c.pi?fracPi(k,2):fmtN(k*sx)}</text>`}
+ const sy=c.sy||1,py=sy/(c.y1-c.y0)*(h-m.t-m.b),ey=py<18?2:1;
+ for(let k=Math.ceil(c.y0/sy-1e-9);k*sy<=c.y1+1e-9;k++){const p=Y(k*sy);s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${p}" y2="${p}" class="gr"/>`;if(k!==0&&k%ey===0)s+=`<text x="${m.l-6}" y="${p+4}" class="tl" text-anchor="end">${fmtN(k*sy)}</text>`}
+ if(c.y0<=0&&c.y1>=0)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(0)}" y2="${Y(0)}" class="ax"/>`;
+ if(c.x0<=0&&c.x1>=0)s+=`<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${h-m.b}" class="ax"/>`;
+ if(c.xl)s+=`<text x="${w-m.r}" y="${h-m.b-6}" class="tl" text-anchor="end">${c.xl}</text>`;
+ if(c.yl)s+=`<text x="${m.l+6}" y="${m.t+12}" class="tl">${c.yl}</text>`;
+ s+=`<g clip-path="url(#${id})">`;
+ for(const fn of c.fns||[]){let d='';for(let i=0;i<=400;i++){const x=c.x0+(c.x1-c.x0)*i/400;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(fn.f(x)).toFixed(1)}s+=`<path d="${d}" fill="none" stroke="${fn.c}" stroke-width="${fn.w||3}" ${fn.dash?'stroke-dasharray="7 6"':''} stroke-linecap="round"/>`}
+ for(const p of c.pts||[])s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="var(--sea)" stroke="var(--card)" stroke-width="2"/>`;
+ el.innerHTML=s+'</g></svg>';
+}
+
+/* tabs */
+function showTab(t){S.tab=t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));save();draw()}
+
+/* ---------- Graph-Detektiv A ---------- */
+const GA=[
+ {f:x=>2*Math.sin(x)-1,y:[-3.5,3.5],o:['f(x) = 2·sin(x) − 1','f(x) = 2·sin(x) + 1','f(x) = sin(x) − 2','f(x) = −2·sin(x) − 1'],a:0,h:['Max = 1, Min = −3. Daraus d und a.','d = (1 + (−3)) : 2 = −1, a = (1 − (−3)) : 2 = 2.'],s:'Mittellinie y = −1, Amplitude 2, Periode 2π, Start steigend bei 0 → f(x) = 2·sin(x) − 1.'},
+ {f:x=>Math.sin(2*x)+1,y:[-1.5,2.5],o:['f(x) = sin(0,5x) + 1','f(x) = sin(2x) + 1','f(x) = 2·sin(x) + 1','f(x) = sin(2x) − 1'],a:1,h:['Wie viele Wellen passen zwischen 0 und 2π?','Zwei Wellen → Periode π → b = 2π : π = 2.'],s:'Mittellinie y = 1, Amplitude 1, Periode π → b = 2 → f(x) = sin(2x) + 1.'},
+ {f:x=>-Math.sin(x)+1,y:[-1.5,2.5],o:['f(x) = sin(x) + 1','f(x) = −sin(x) − 1','f(x) = −sin(x) + 1','f(x) = cos(x) + 1'],a:2,h:['Bei x = 0 liegt der Graph auf der Mittellinie – aber geht er nach oben oder unten?','Er fällt zuerst → a ist negativ.'],s:'Mittellinie y = 1, Amplitude 1, fällt zuerst → an der x-Achse gespiegelt → f(x) = −sin(x) + 1.'},
+ {f:x=>3*Math.cos(x),y:[-3.5,3.5],o:['f(x) = 3·sin(x)','f(x) = cos(3x)','f(x) = 3·cos(x)','f(x) = cos(x) + 3'],a:2,h:['Der Graph startet bei x = 0 ganz oben – typisch für …','… den Kosinus. Wie hoch geht er?'],s:'Start im Hochpunkt (0|3) → Kosinus mit Amplitude 3 → f(x) = 3·cos(x).'},
+ {f:x=>2*Math.sin(x-P/4),y:[-2.5,2.5],o:['f(x) = 2·sin(x + π/4)','f(x) = 2·sin(x − π/4)','f(x) = 2·sin(x) − π/4','f(x) = sin(2x − π/4)'],a:1,h:['Wo schneidet der Graph die Mittellinie (hier die x-Achse) steigend?','Bei x = π/4 → nach rechts verschoben. Die Klammer „lügt“.'],s:'Start steigend bei π/4 → 2·sin(x − π/4).'},
+ {f:x=>1.5*Math.sin(.5*x)+2,y:[-.5,4],x1:4*P+.3,o:['f(x) = 1,5·sin(2x) + 2','f(x) = 2·sin(0,5x) + 1,5','f(x) = 1,5·sin(0,5x) + 2','f(x) = 1,5·sin(x) + 2'],a:2,h:['Max = 3,5, Min = 0,5 → d = 2, a = 1,5.','Eine Welle dauert 4π → b = 2π : 4π = 0,5.'],s:'d = 2, a = 1,5, Periode 4π → b = 0,5 → f(x) = 1,5·sin(0,5x) + 2.'}
+];
+function drawGA(){
+ const i=S.gaI,g=GA[i],dn=S.ga[i],w=S.gaW[i]||[],n=S.gaH[i]||0;
+ $('gaPager').innerHTML=GA.map((x,j)=>`<button class="${j===i?'on ':''}${S.ga[j]?'dn':''}" data-ga="${j}" aria-label="Graph A${j+1}">A${j+1}</button>`).join('');
+ $('gaBox').innerHTML=`<p class="q">A${i+1}: Welche Gleichung gehört zu diesem Graphen?</p><div id="gaG"></div><div class="opts">${g.o.map((o,j)=>`<button class="opt${dn&&j===g.a?' ok':w.includes(j)?' no':''}" data-gopt="${j}">${o}</button>`).join('')}</div><div class="fb ${dn?'ok':''}">${dn?'Fall gelöst!':''}</div>${g.h.slice(0,Math.min(n,2)).map((h,k)=>`<div class="hint"><b>Tipp ${k+1}:</b> ${h}</div>`).join('')}${n>=3?`<div class="hint sol"><b>Lösungsweg:</b> ${g.s}</div>`:''}${n<3?`<button class="hb" data-gah>${['Ich komme nicht weiter','Noch ein Tipp','Lösungsweg zeigen'][n]}</button>`:''}`;
+ plot($('gaG'),{x0:-.3,x1:g.x1||2*P+.3,y0:g.y[0],y1:g.y[1],pi:1,fns:[{f:g.f,c:'var(--coral)'}]});
+}
+/* ---------- Graph-Detektiv B ---------- */
+const GB=[
+ {n:'f(x) = 2·sin(x) + 1',f:x=>2*Math.sin(x)+1},
+ {n:'g(x) = sin(2x)',f:x=>Math.sin(2*x)},
+ {n:'h(x) = −cos(x) + 2',f:x=>-Math.cos(x)+2},
+ {n:'k(x) = 0,5·sin(x + π/2)',f:x=>.5*Math.sin(x+P/2)},
+ {n:'Geheimfunktion ohne Gleichung',f:x=>1.5*Math.sin(2*(x-P/4))-1}
+];
+function drawGB(){
+ const i=S.gbI,g=GB[i];
+ $('gbPager').innerHTML=GB.map((x,j)=>`<button class="${j===i?'on ':''}${S.gb[j]?'dn':''}" data-gbp="${j}" aria-label="Ziel B${j+1}">B${j+1}</button>`).join('');
+ $('gbQ').textContent='B'+(i+1)+': Bau nach: '+g.n;
+ const T=$('gT').value,a=+$('ga').value,b=+$('gb').value,k=+$('gc').value,d=+$('gd').value,c=k*P/4,F=Math[T],me=x=>a*F(b*(x-c))+d;
+ $('gav').textContent=fmtN(a);$('gbv').textContent=fmtN(b);$('gcv').textContent=fracPi(k,4);$('gdv').textContent=fmtN(d);
+ const aS=a===1?'':a===-1?'−':fmtN(a)+'·',bS=b===1?'':fmtN(b),inner=k===0?bS+'x':(b===1?'':bS+'(')+'x '+(k>0?'− ':'+ ')+fracPi(Math.abs(k),4)+(b===1?'':')'),dS=d===0?'':(d>0?' + ':' − ')+fmtN(Math.abs(d));
+ $('gbF').textContent='Deine Funktion: '+(a===0?fmtN(d):aS+T+'('+inner+')'+dS);
+ plot($('gbG'),{x0:-.3,x1:2*P+.3,y0:-3.5,y1:3.5,pi:1,fns:[{f:g.f,c:'var(--mut)',w:4,dash:1},{f:me,c:'var(--coral)'}]});
+ let hit=true;for(let j=0;j<=60;j++){const x=j/60*2*P;if(Math.abs(me(x)-g.f(x))>.03){hit=false;break}}
+ if(hit&&!S.gb[i]){S.gb[i]=1;save();$('gbPager').querySelector(`[data-gbp="${i}"]`).classList.add('dn')}
+ $('gbFb').className='fb'+(hit?' ok':'');$('gbFb').textContent=hit?'Treffer! Deine Kurve liegt genau drauf.':'';
+}
+
+/* ---------- Karteikarten ---------- */
+const K=[
+['Einheitskreis','Welche Koordinaten hat P auf dem Einheitskreis beim Winkel α?','P( cos α | sin α ) – cos = x, sin = y'],
+['Einheitskreis','sin 30° = ?','1/2'],['Einheitskreis','sin 45° und cos 45° = ?','beide √2/2 ≈ 0,71'],
+['Einheitskreis','sin 60° = ? · cos 60° = ?','sin 60° = √3/2 · cos 60° = 1/2'],['Einheitskreis','sin 90° und cos 90° = ?','sin 90° = 1 · cos 90° = 0'],
+['Einheitskreis','cos 180° = ?','−1'],['Einheitskreis','Wurzel-Trick für 0°, 30°, 45°, 60°, 90°?','sin: √0/2, √1/2, √2/2, √3/2, √4/2 – cos: rückwärts'],
+['Vorzeichen','Wo ist sin > 0 und cos < 0?','II. Quadrant (90°–180°), oben links'],['Vorzeichen','Wo sind sin und cos beide negativ?','III. Quadrant (180°–270°), unten links'],
+['Symmetrie','sin(−x) = ? Welche Symmetrie?','−sin(x) · punktsymmetrisch zum Ursprung'],['Symmetrie','cos(−x) = ? Welche Symmetrie?','cos(x) · achsensymmetrisch zur y-Achse'],
+['Bogenmaß','180° im Bogenmaß?','π'],['Bogenmaß','Formel Grad → Bogenmaß?','x = α : 180° · π'],['Bogenmaß','π/3 in Grad?','60°'],['Bogenmaß','Taschenrechner-Modus bei Bogenmaß?','RAD (Gradmaß: DEG)'],
+['Werte','sin α = k: 2. Lösung zwischen 0° und 360°?','α₂ = 180° − α₁'],['Werte','cos α = k: 2. Lösung zwischen 0° und 360°?','α₂ = 360° − α₁'],
+['Parameter','Allgemeine Form der Sinusfunktion?','f(x) = a · sin(b · (x − c)) + d'],['Parameter','Was bewirkt a?','Streckung in y-Richtung, Amplitude |a|, a < 0 spiegelt an der x-Achse'],
+['Parameter','Formel für die Periode?','p = 2π : b'],['Parameter','Periode von sin(3x)?','2π/3'],['Parameter','Periode bekannt – wie bekomme ich b?','b = 2π : p'],
+['Parameter','sin(x − 2): wohin verschoben?','2 nach RECHTS (die Klammer „lügt“)'],['Parameter','Was bewirkt d?','Verschiebung nach oben/unten, Mittellinie y = d'],
+['Parameter','Verschiebung bei sin(2x − π)?','Erst ausklammern: sin(2(x − π/2)) → π/2 nach rechts'],
+['Ablesen','d aus dem Graphen?','d = (Max + Min) : 2'],['Ablesen','a aus dem Graphen?','a = (Max − Min) : 2'],['Ablesen','c aus dem Graphen?','x-Wert, wo der Graph die Mittellinie steigend schneidet'],
+['Zeichnen','5-Punkte-Methode (Sinus)?','Mitte – Hoch – Mitte – Tief – Mitte, Abstand p/4'],['Modellieren','Reihenfolge beim Modellieren?','d → a → b = 2π/p → c']
+];
+const topics=['Alle',...new Set(K.map(k=>k[0]))];
+let queue=[];
+function buildQueue(){queue=K.map((k,i)=>i).filter(i=>!S.known.includes(i)&&(S.topic==='Alle'||K[i][0]===S.topic))}
+function drawK(){
+ $('kTopics').innerHTML=topics.map(t=>`<button class="chip${t===S.topic?' on':''}" data-top="${t}">${t}</button>`).join('');
+ const pool=K.filter(k=>S.topic==='Alle'||k[0]===S.topic).length,known=K.filter((k,i)=>S.known.includes(i)&&(S.topic==='Alle'||k[0]===S.topic)).length;
+ $('kLeft').textContent='Im Stapel: '+queue.length;$('kKnown').textContent='Gewusst: '+known+' / '+pool;$('kBar').style.width=(pool?known/pool*100:0)+'%';
+ $('fc').classList.remove('flip');
+ if(!queue.length){$('kTag').textContent='Geschafft';$('kQ').textContent='Alle Karten dieses Themas sitzen! Tipp: morgen nochmal alle zurück in den Stapel.';$('kA').textContent='';return}
+ const c=K[queue[0]];$('kTag').textContent=c[0];$('kQ').textContent=c[1];$('kA').textContent=c[2];
+}
+
+/* ---------- Probe-KA ---------- */
+const KA=[
+ {h:'Aufgabe 1 – ohne Taschenrechner'},
+ {q:'a) sin 90° =',n:1,p:1,s:'1'},{q:'b) cos 180° =',n:-1,p:1,s:'−1'},{q:'c) sin 30° =',n:.5,p:1,s:'1/2'},
+ {q:'d) cos 45° =',o:['1/2','√2/2','√3/2','1'],a:1,p:1,s:'√2/2'},{q:'e) Vorzeichen von sin(200°)',o:['positiv','negativ'],a:1,p:1,s:'negativ (III. Quadrant)'},{q:'f) Vorzeichen von cos(300°)',o:['positiv','negativ'],a:0,p:1,s:'positiv (IV. Quadrant)'},
+ {h:'Aufgabe 2 – Bogenmaß'},
+ {q:'a) 150° =',o:['5π/6','3π/4','5π/3','2π/3'],a:0,p:1,s:'150/180 · π = 5π/6'},{q:'b) 270° =',o:['3π/4','2π/3','3π/2','5π/4'],a:2,p:1,s:'3π/2'},{q:'c) π/4 = ? °',n:45,p:1,s:'45°'},{q:'d) 7π/6 = ? °',n:210,p:1,s:'7 · 180° : 6 = 210°'},
+ {h:'Aufgabe 3 – Werte berechnen'},
+ {q:'a) sin(25°) ≈ (3 Nachkommastellen)',n:.423,t:.002,p:1,s:'≈ 0,423'},{q:'b) cos(1,2) ≈ (3 Nachkommastellen)',n:.362,t:.002,p:1,s:'≈ 0,362 (RAD!)'},
+ {q:'c) sin α = 0,8 · kleinere Lösung α₁ ≈ ? ° (2 Nachkommastellen)',n:53.13,t:.02,p:1,s:'α₁ ≈ 53,13°'},{q:'c) größere Lösung α₂ ≈ ? °',n:126.87,t:.02,p:1,s:'α₂ = 180° − 53,13° ≈ 126,87°'},
+ {q:'d) cos α = −0,3 · kleinere Lösung α₁ ≈ ? °',n:107.46,t:.02,p:1,s:'α₁ ≈ 107,46°'},{q:'d) größere Lösung α₂ ≈ ? °',n:252.54,t:.02,p:1,s:'α₂ = 360° − 107,46° ≈ 252,54°'},
+ {h:'Aufgabe 4 – Symmetrie'},
+ {q:'a) Welche Symmetrie hat der Graph der Kosinusfunktion? Begründe mit einer Formel (auf Papier).',open:1,p:2,s:'Achsensymmetrisch zur y-Achse, weil cos(−x) = cos(x).'},
+ {q:'b) sin(40°) ≈ 0,643. Dann ist sin(−40°) ≈',n:-.643,t:.001,p:1,s:'−0,643'},{q:'c) Welcher andere Winkel β zwischen 0° und 180° hat sin β = sin 130°?',n:50,p:2,s:'β = 180° − 130° = 50°'},
+ {h:'Aufgabe 5 – Parameter beschreiben (auf Papier: Veränderung, Amplitude, Periode, Wertebereich)'},
+ {q:'a) f(x) = 3·sin(x) − 2',open:1,p:2,s:'Streckung Faktor 3 in y-Richtung, 2 nach unten; Amplitude 3, Periode 2π, W = [−5; 1]'},
+ {q:'b) g(x) = sin(4x)',open:1,p:2,s:'Stauchung in x-Richtung; Amplitude 1, Periode π/2, W = [−1; 1]'},
+ {q:'c) h(x) = −0,5·cos(x + π)',open:1,p:2,s:'Stauchung Faktor 0,5, Spiegelung an der x-Achse, π nach links; Amplitude 0,5, Periode 2π, W = [−0,5; 0,5]'},
+ {q:'d) k(x) = 2·sin(2(x − π/4)) + 1',open:1,p:2,s:'Streckung Faktor 2, Periode π, π/4 nach rechts, 1 nach oben; W = [−1; 3]'},
+ {h:'Aufgabe 6 – Zeichnen (auf Papier)'},
+ {q:'Zeichne f(x) = 2·sin(x) + 1 für 0 ≤ x ≤ 2π und markiere Hoch- und Tiefpunkt.',open:1,p:6,s:'Punkte (0|1), Hochpunkt (π/2|3), (π|1), Tiefpunkt (3π/2|−1), (2π|1), weich verbunden.'},
+ {h:'Aufgabe 7 – Parameter ablesen',g:1},
+ {q:'a =',n:3,p:1,s:'a = (2 − (−4)) : 2 = 3'},{q:'b =',o:['π/4','π/2','2','4'],a:1,p:1,s:'Periode 4 → b = 2π/4 = π/2'},{q:'c = (kleinster positiver Wert)',n:1,p:1,s:'c = 1'},{q:'d =',n:-1,p:1,s:'d = (2 + (−4)) : 2 = −1'},
+ {h:'Aufgabe 8 – Ebbe und Flut',t:'Die Wassertiefe in einem Hafen schwankt zwischen 2 m (Ebbe) und 8 m (Flut). Zwischen zwei Fluten liegen 12 Stunden. Um 6 Uhr ist Flut. T(t) = a·sin(b(t − c)) + d, t in Stunden nach Mitternacht.'},
+ {q:'a) a =',n:3,p:1,s:'a = (8 − 2) : 2 = 3'},{q:'a) b =',o:['π/12','π/6','π/3','12'],a:1,p:1,s:'b = 2π/12 = π/6'},{q:'a) d =',n:5,p:1,s:'d = (8 + 2) : 2 = 5'},
+ {q:'b) c =',n:3,p:1,s:'Flut um 6 Uhr, eine Viertelperiode (3 h) vorher steigt das Wasser durch die Mitte → c = 3'},
+ {q:'c) Wassertiefe um 10 Uhr in m:',n:3.5,t:.01,p:2,s:'T(10) = 3·sin(7π/6) + 5 = −1,5 + 5 = 3,5 m'},
+ {q:'d) Was bedeutet d im Sachzusammenhang? (auf Papier)',open:1,p:1,s:'Die mittlere Wassertiefe beträgt 5 m.'},
+ {q:'e) Mindestens 6,5 m Tiefe: ab wie viel Uhr?',n:4,p:1,s:'sin(π/6 (t − 3)) ≥ 0,5 ⇔ 1 ≤ t − 3 ≤ 5 → ab 4 Uhr'},{q:'e) bis wie viel Uhr?',n:8,p:1,s:'bis 8 Uhr'},
+ {h:'Aufgabe 9 – Altes Wissen'},
+ {q:'a) 2/3 + 3/4 =',o:['5/7','17/12','5/12','6/7'],a:1,p:1,s:'8/12 + 9/12 = 17/12'},{q:'b) 20 % von 45 =',n:9,p:1,s:'9'},
+ {q:'c) 5x − 2(x − 4) =',o:['3x − 8','3x + 8','3x − 4','7x + 8'],a:1,p:1,s:'5x − 2x + 8 = 3x + 8'},{q:'d) (3π/4) : 3 =',o:['π/4','3π/12','π','π/12'],a:0,p:1,s:'π/4'}
+];
+let tick=null;
+function kaItems(){
+ let html='',ix=0;
+ KA.forEach((it,i)=>{
+  if(it.h){html+=`<h3 style="margin-top:18px">${it.h}</h3>${it.t?`<p>${it.t}</p>`:''}${it.g?'<div id="kaG"></div>':''}`;return}
+  const st=S.ka.ans[i],done=S.ka.done;
+  let body='';
+  if(it.o)body=`<div class="opts">${it.o.map((o,j)=>{let cl=st===j?' sel':'';if(done){cl=j===it.a?' ok':st===j?' no':''}return `<button class="opt${cl}" data-ka="${i}" data-j="${j}" ${done?'disabled':''}>${o}</button>`}).join('')}</div>`;
+  else if(it.open)body=done?`<div class="selfp">${Array.from({length:it.p+1},(x,j)=>`<button class="opt${S.ka.self[i]===j?' sel':''}" data-self="${i}" data-j="${j}">${j} P</button>`).join('')}</div><p class="hw">Vergleiche mit der Lösung und gib dir deine Punkte.</p>`:`<p class="hw">Auf Papier bearbeiten – Punkte nach dem Abgeben.</p>`;
+  else body=`<div class="num"><input data-kin="${i}" inputmode="decimal" autocomplete="off" aria-label="Antwort" value="${st==null?'':String(st).replace(/[<>"&]/g,'')}" ${done?'disabled':''}></div>`;
+  let fb='';if(done){const ok=score1(i);fb=it.open?`<div class="hint sol"><b>Lösung:</b> ${it.s}</div>`:`<div class="fb ${ok?'ok':'no'}">${ok?'Richtig':'Falsch'}</div><div class="hint sol"><b>Lösung:</b> ${it.s}</div>`}
+  html+=`<div class="item"><span class="pts">${it.p} P</span><p class="q">${it.q}</p>${body}${fb}</div>`;
+ });
+ $('kaItems').innerHTML=html;
+ if($('kaG'))plot($('kaG'),{x0:-.5,x1:9.5,y0:-4.5,y1:2.5,fns:[{f:x=>3*Math.sin(P/2*(x-1))-1,c:'var(--coral)'}]});
+}
+function score1(i){const it=KA[i],v=S.ka.ans[i];if(it.open)return null;if(it.o)return v===it.a;if(v==null||v==='')return false;const x=parseFloat(String(v).replace(/−/g,'-').replace(',','.'));return !isNaN(x)&&Math.abs(x-it.n)<=(it.t||.001)}
+function total(){let s=0;KA.forEach((it,i)=>{if(it.h)return;if(it.open)s+=S.ka.self[i]||0;else if(score1(i))s+=it.p});return s}
+function note(p){return p>=46?'1':p>=39?'2':p>=31?'3':p>=23?'4':p>=12?'5':'6'}
+function drawKA(){
+ const k=S.ka;$('kaStart').hidden=!!k&&!k.done?true:!!k&&k.done?true:false;
+ if(!k){$('kaStart').hidden=false;$('kaRun').hidden=true;$('kaRes').hidden=true;return}
+ $('kaRun').hidden=false;kaItems();
+ if(k.done){$('kaSubmit').hidden=true;$('kaT').textContent='Abgegeben';$('kaL').textContent='';const p=total();$('kaRes').hidden=false;$('kaRes').innerHTML=`<div class="res">${p} / 52 Punkte</div><p>Notenvorschlag: <b>${note(p)}</b> (Punkte für die Papier-Aufgaben oben selbst eintragen – die Summe passt sich an).</p><button class="btn alt" id="kaAgain">Neue Probe-KA starten</button>`;$('kaRes').parentNode.insertBefore($('kaRes'),$('kaRun'))}
+ else{$('kaL').textContent='verbleibend';$('kaSubmit').hidden=false;$('kaRes').hidden=true;runTimer()}
+}
+function runTimer(){clearInterval(tick);const up=()=>{const left=Math.max(0,S.ka.end-Date.now()),m=Math.floor(left/60000),s=Math.floor(left%60000/1000);$('kaT').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(left<=0){clearInterval(tick);submitKA()}};up();tick=setInterval(up,1000)}
+function submitKA(){clearInterval(tick);document.querySelectorAll('[data-kin]').forEach(e=>S.ka.ans[e.dataset.kin]=e.value);S.ka.done=1;save();drawKA();window.scrollTo({top:0,behavior:'smooth'})}
+
+/* ---------- Alltag ---------- */
+const AL=[
+ {t:'Tageslänge über das Jahr',d:'Vereinfacht: Am 21.12. gibt es 8 Stunden Tageslicht, am 21.6. 16 Stunden. Die Punkte zeigen die Tageslänge am Monatsanfang. Passe das Modell L(t) = a·sin(2π/p · (t − c)) + d an (t = Tag im Jahr).',
+  m:{a:[0,8,.5,1],p:[100,500,5,300],c:[0,200,5,0],d:[0,20,.5,10]},x:[0,365],y:[0,18],sx:50,sy:2,xl:'Tag im Jahr',yl:'Stunden',tol:.35,
+  pts:[1,32,60,91,121,152,182,213,244,274,305,335].map(t=>[t,4*Math.sin(2*P/365*(t-80))+12]),
+  q:[{q:'Tageslänge am 21.6. (Tag 172) in Stunden (1 Nachkommastelle):',n:16,t:.06,h:['Setze t = 172 in dein Modell ein.','4·sin(2π/365 · 92) + 12, 2π/365 · 92 ≈ 1,58 ≈ π/2.'],s:'L(172) ≈ 4·1 + 12 = 16,0 h'},
+     {q:'Tageslänge heute, am 18.12. (Tag 352), in Stunden:',n:8,t:.06,h:['t = 352 einsetzen (RAD!).','2π/365 · 272 ≈ 4,68 – das ist fast 3π/2, also sin ≈ −1.'],s:'L(352) ≈ −4 + 12 = 8,0 h'},
+     {q:'Was bedeutet c = 80?',o:['Am Tag 80 ist der längste Tag','Am Tag 80 (21.3.) sind Tag und Nacht gleich lang und die Tage werden länger','Es gibt 80 Sonnentage','Der Tag 80 ist der kürzeste Tag'],a:1,h:['c ist der Start auf der Mittellinie, steigend.','Mittellinie = 12 Stunden.'],s:'Frühlingsanfang: 12 h Tag, 12 h Nacht, und es wird länger hell.'}]},
+ {t:'Riesenrad London Eye',d:'Vereinfacht: Durchmesser 120 m, höchster Punkt 135 m, eine Umdrehung dauert 30 Minuten. Bei t = 0 steigst du ganz unten ein. Passe h(t) = a·sin(2π/p · (t − c)) + d an.',
+  m:{a:[0,80,5,40],p:[10,60,1,20],c:[0,20,.5,0],d:[0,150,5,60]},x:[0,30],y:[0,150],sx:5,sy:20,xl:'t in min',yl:'h in m',tol:2,
+  pts:[0,3.75,7.5,11.25,15,18.75,22.5,26.25,30].map(t=>[t,60*Math.sin(P/15*(t-7.5))+75]),
+  q:[{q:'In welcher Höhe steigst du ein? (m)',n:15,h:['Höchster Punkt minus Durchmesser.','135 − 120.'],s:'15 m'},
+     {q:'Wie hoch bist du nach 10 Minuten? (m)',n:90,t:.5,h:['h(10) = 60·sin(π/15 · 2,5) + 75.','π/15 · 2,5 = π/6, sin(π/6) = 0,5.'],s:'60 · 0,5 + 75 = 90 m'},
+     {q:'Wie viele Minuten pro Runde bist du höher als 105 m?',n:10,t:.1,h:['60·sin(…) + 75 ≥ 105 ⇔ sin(…) ≥ 0,5.','sin ≥ 0,5 zwischen π/6 und 5π/6 → t zwischen 10 und 20.'],s:'Von Minute 10 bis 20 → 10 Minuten'}]},
+ {t:'Blutdruck – der Puls als Welle',d:'Vereinfacht schwankt der Blutdruck bei jedem Herzschlag zwischen 80 und 120 mmHg, der Puls ist 75 Schläge pro Minute. Passe p(t) = a·sin(2π/p · (t − c)) + d an (t in Sekunden).',
+  m:{a:[0,40,1,10],p:[.2,2,.1,1],c:[0,1,.1,0],d:[50,150,5,90]},x:[0,2.4],y:[60,140],sx:.4,sy:10,xl:'t in s',yl:'mmHg',tol:1.5,
+  pts:Array.from({length:13},(x,i)=>i*.2).map(t=>[t,20*Math.sin(2*P/.8*t)+100]),
+  q:[{q:'Wie viele Sekunden dauert ein Herzschlag (Periode)?',n:.8,t:.01,h:['75 Schläge in 60 Sekunden.','60 : 75 = ?'],s:'p = 60 : 75 = 0,8 s'},
+     {q:'Wie lautet b bei einem Puls von 120 pro Minute?',o:['2π','4π','2,5π','π/2'],a:1,h:['Neue Periode: 60 : 120 = 0,5 s.','b = 2π : 0,5.'],s:'b = 2π/0,5 = 4π'},
+     {q:'Was bedeutet d = 100?',o:['Der höchste Blutdruck','Der mittlere Blutdruck','Die Zahl der Herzschläge','Die Dauer eines Herzschlags'],a:1,h:['d ist die Mittellinie.','Zwischen 80 und 120 liegt …'],s:'Der mittlere Blutdruck: 100 mmHg'}]}
+];
+function alVals(i){const m=AL[i].m,v=S.al[i]||{};const o={};for(const k in m)o[k]=v[k]??m[k][3];return o}
+function alF(o){return t=>o.a*Math.sin(2*P/o.p*(t-o.c))+o.d}
+function drawAL(){
+ const i=S.alI,A=AL[i],o=alVals(i),fit=A.pts.every(p=>Math.abs(alF(o)(p[0])-p[1])<=A.tol);
+ $('alPager').innerHTML=AL.map((x,j)=>`<button class="${j===i?'on':''}" data-alp="${j}" style="padding:0 14px">${x.t}</button>`).join('');
+ const sl=Object.entries(A.m).map(([k,r])=>`<label>${k} = <span id="alv-${k}">${fmtN(o[k])}</span><input type="range" data-alk="${k}" min="${r[0]}" max="${r[1]}" step="${r[2]}" value="${o[k]}"></label>`).join('');
+ const qs=A.q.map((q,j)=>{const id=i+'-'+j,st=(S.al.r||{})[id],n=S.alH[id]||0;return `<div class="item" data-alq="${id}"><p class="q">${q.q}</p>${q.o?`<div class="opts">${q.o.map((x,k)=>`<button class="opt${st&&k===q.a?' ok':''}" data-alo="${k}">${x}</button>`).join('')}</div>`:`<div class="num"><input inputmode="decimal" autocomplete="off" aria-label="Antwort"><button data-alc>Prüfen</button></div>`}<div class="fb ${st?'ok':''}">${st?'Richtig!':''}</div>${q.h.slice(0,Math.min(n,2)).map((h,k)=>`<div class="hint"><b>Tipp ${k+1}:</b> ${h}</div>`).join('')}${n>=3?`<div class="hint sol"><b>Lösungsweg:</b> ${q.s}</div>`:''}${n<3?`<button class="hb" data-alh>${['Ich komme nicht weiter','Noch ein Tipp','Lösungsweg zeigen'][n]}</button>`:''}</div>`}).join('');
+ $('alBox').innerHTML=`<h3>${A.t}</h3><p>${A.d}</p><div id="alG"></div><div class="sl">${sl}</div><p id="alFit" class="fb ${fit?'ok':''}">${fit?'Modell passt! Alle Punkte liegen auf der Kurve.':'Noch nicht alle Punkte getroffen.'}</p><h3 style="margin-top:14px">Fragen</h3>${qs}`;
+ drawALG();
+}
+function drawALG(){const i=S.alI,A=AL[i],o=alVals(i);plot($('alG'),{x0:A.x[0],x1:A.x[1],y0:A.y[0],y1:A.y[1],sx:A.sx,sy:A.sy,xl:A.xl,yl:A.yl,pts:A.pts,fns:[{f:alF(o),c:'var(--coral)'}]});const fit=A.pts.every(p=>Math.abs(alF(o)(p[0])-p[1])<=A.tol);$('alFit').className='fb'+(fit?' ok':'');$('alFit').textContent=fit?'Modell passt! Alle Punkte liegen auf der Kurve.':'Noch nicht alle Punkte getroffen.'}
+
+function draw(){if(S.tab==='graph'){drawGA();drawGB()}else if(S.tab==='karten')drawK();else if(S.tab==='ka')drawKA();else drawAL()}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab){showTab(b.dataset.tab);return}
+ if(b.dataset.ga){S.gaI=+b.dataset.ga;save();drawGA();return}
+ if(b.dataset.gopt){const i=S.gaI,j=+b.dataset.gopt;if(j===GA[i].a)S.ga[i]=1;else S.gaW[i]=[...new Set([...(S.gaW[i]||[]),j])];save();drawGA();if(j!==GA[i].a){const f=$('gaBox').querySelector('.fb');f.className='fb no';f.textContent='Nicht ganz – vergleiche Max, Min und Periode.'}return}
+ if(b.hasAttribute('data-gah')){S.gaH[S.gaI]=Math.min((S.gaH[S.gaI]||0)+1,3);save();drawGA();return}
+ if(b.dataset.gbp){S.gbI=+b.dataset.gbp;save();drawGB();return}
+ if(b.id==='fc'){b.classList.toggle('flip');return}
+ if(b.dataset.top){S.topic=b.dataset.top;save();buildQueue();drawK();return}
+ if(b.id==='kYes'&&queue.length){S.known.push(queue.shift());save();drawK();return}
+ if(b.id==='kNo'&&queue.length){const c=queue.shift();queue.splice(Math.min(3,queue.length),0,c);drawK();return}
+ if(b.id==='kShuffle'){for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}drawK();return}
+ if(b.id==='kReset'){S.known=S.known.filter(i=>!(S.topic==='Alle'||K[i][0]===S.topic));save();buildQueue();drawK();return}
+ if(b.id==='kaGo'||b.id==='kaAgain'){S.ka={end:Date.now()+45*60000,ans:{},self:{},done:0};save();$('kaRes').hidden=true;drawKA();return}
+ if(b.dataset.ka){document.querySelectorAll('[data-kin]').forEach(x=>S.ka.ans[x.dataset.kin]=x.value);S.ka.ans[b.dataset.ka]=+b.dataset.j;save();kaItems();return}
+ if(b.dataset.self){S.ka.self[b.dataset.self]=+b.dataset.j;save();drawKA();return}
+ if(b.id==='kaSubmit'){submitKA();return}
+ if(b.dataset.alp){S.alI=+b.dataset.alp;save();drawAL();return}
+ const q=b.closest('[data-alq]');
+ if(q){const [i,j]=q.dataset.alq.split('-').map(Number),Q=AL[i].q[j];S.al.r=S.al.r||{};
+  if(b.hasAttribute('data-alh')){S.alH[q.dataset.alq]=Math.min((S.alH[q.dataset.alq]||0)+1,3);save();drawAL();return}
+  let ok=false;if(b.dataset.alo!=null)ok=+b.dataset.alo===Q.a;else if(b.hasAttribute('data-alc')){const v=parseFloat(q.querySelector('input').value.replace(/−/g,'-').replace(',','.'));ok=!isNaN(v)&&Math.abs(v-Q.n)<=(Q.t||.001)}
+  if(ok){S.al.r[q.dataset.alq]=1;save();drawAL()}else{if(b.dataset.alo!=null)b.classList.add('no');const f=q.querySelector('.fb');f.className='fb no';f.textContent='Noch nicht – probier’s nochmal oder hol dir einen Tipp.'}
+ }
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(['ga','gb','gc','gd','gT'].includes(t.id))drawGB();
+ else if(t.dataset.alk){S.al[S.alI]=S.al[S.alI]||{};S.al[S.alI][t.dataset.alk]=+t.value;$('alv-'+t.dataset.alk).textContent=fmtN(+t.value);save();drawALG()}
+ else if(t.dataset.kin&&S.ka&&!S.ka.done){S.ka.ans[t.dataset.kin]=t.value;save()}
+});
+document.addEventListener('change',e=>{if(e.target.id==='gT')drawGB()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('[data-alq]')){e.target.closest('[data-alq]').querySelector('[data-alc]')?.click()}});
+let rw=0;const ro=new ResizeObserver(()=>{const w=document.body.clientWidth;if(w!==rw){rw=w;if(S.tab==='graph'){drawGA();drawGB()}else if(S.tab==='alltag')drawALG();else if(S.tab==='ka'&&$('kaG'))kaItems()}});ro.observe(document.body);
+
+function start(d){const st=(d&&d.S)||load();if(st)S=Object.assign(S,st);buildQueue();showTab(S.tab||'graph')}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
